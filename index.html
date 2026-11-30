@@ -1,0 +1,1111 @@
+﻿<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Planner3D — Tour Interattivi 2D+3D da Planimetria e Foto</title>
+  <meta name="description" content="Trasformiamo planimetria e 8-15 foto in un link interattivo 2D+3D per agenzie immobiliari e privati: cammina in 3D, confronta fino a 3 proposte d'arredo e sposta i mobili al centimetro dal telefono.">
+  <meta name="theme-color" content="#256f6c">
+
+  <!-- Open Graph / Anteprima WhatsApp -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="it_IT">
+  <meta property="og:title" content="Planner3D — Tour 2D+3D interattivo da planimetria e foto">
+  <meta property="og:description" content="Cammina in 3D, confronta Stato Attuale + 3 Proposte d'arredo e sposta i mobili al centimetro dal telefono. Senza app né sopralluogo.">
+  <meta property="og:image" content="https://lorenzolecci.github.io/planner-3d/og-preview.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+
+  <!-- 1. HEADER SNELLO -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand-lockup">
+        <span class="brand-mark" aria-hidden="true">3D</span>
+        <span class="brand-copy">
+          <span class="brand-title" data-cfg="brandName">Planner3D</span>
+          <span class="brand-sub" data-cfg="brandTagline">Tour Interattivi 2D+3D</span>
+        </span>
+      </a>
+      <div class="header-actions">
+        <a href="./demo/trilocale-demo/index.html" class="btn btn-sm" data-demo-link>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/><path d="M12 12l8-4.5"/><path d="M12 12v9"/><path d="M12 12L4 7.5"/></svg>
+          <span>Demo <span class="hide-xs">Live</span></span>
+        </a>
+        <a href="#contatti" class="btn btn-primary btn-sm" data-wa-link>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+          <span>WhatsApp</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- 2. HERO ABOVE-THE-FOLD -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow">
+            <span class="eyebrow-dot" aria-hidden="true"></span>
+            <span>Per Agenzie Immobiliari &amp; Privati</span>
+          </div>
+          <h1>Da planimetria e foto a un tour 2D+3D interattivo — senza sopralluogo</h1>
+          <p class="hero-lead">
+            Consegni un unico link web: chi compra casa <strong>cammina in 3D</strong>, confronta <strong>Stato Attuale e scenari d'uso pronti</strong> (es. Smart Working, Famiglia, Zero Lavori) e <strong>modifica i mobili al centimetro</strong> in Pianta 2D. Senza app né login.
+          </p>
+          <div class="hero-ctas">
+            <a href="./demo/trilocale-demo/index.html" class="btn btn-primary" data-demo-link>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+              <span>Apri la Demo Live</span>
+            </a>
+            <button type="button" class="btn" id="btnOpenVideo">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><polygon points="10 9 16 12 10 15 10 9"/></svg>
+              <span>Guarda video 25s</span>
+            </button>
+          </div>
+          <ul class="hero-facts">
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+              <span>Link HTTPS + QR Code + &lt;iframe&gt;</span>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+              <span>Da iPhone, Android e PC</span>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+              <span>Da 100 € a immobile</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Preview interattiva coerente con HUD del viewer -->
+        <aside class="viewer-card" aria-label="Anteprima interattiva Trilocale Demo 53 mq">
+          <div class="viewer-topbar">
+            <div class="viewer-meta">
+              <div class="viewer-kicker">Anteprima reale · 1:1 cm</div>
+              <div class="viewer-title">Trilocale Demo · 53 mq · 5 stanze</div>
+            </div>
+            <div class="preset-toggle" role="group" aria-label="Confronta layout nella preview">
+              <button type="button" id="btnPrevAttuale" class="active" aria-pressed="true">Stato Attuale</button>
+              <button type="button" id="btnPrevProposta" aria-pressed="false">Proposta A</button>
+            </div>
+          </div>
+
+          <div class="viewer-stage">
+            <div class="viewer-hud-pills">
+              <span class="hud-pill">Plastico · POV · Pianta 2D</span>
+              <span class="hud-pill hud-pill-dark" id="heroPresetBadge">Layout attuale</span>
+            </div>
+
+            <div class="plan-svg-wrap">
+              <svg class="plan-svg" viewBox="0 0 560 370" role="img" aria-label="Pianta architettonica quotata in scala 1:1 cm del Trilocale Demo da 53 mq">
+                <defs>
+                  <pattern id="grid20" width="16" height="16" patternUnits="userSpaceOnUse">
+                    <path d="M 16 0 L 0 0 0 16" fill="none" stroke="#ece9e1" stroke-width="0.7"/>
+                  </pattern>
+                </defs>
+                <rect x="0" y="0" width="560" height="370" rx="8" fill="#fbfaf7"/>
+                <rect x="14" y="14" width="532" height="342" fill="url(#grid20)"/>
+
+                <!-- STANZE -->
+                <rect x="24" y="22" width="248" height="218" fill="#f1f3f4" stroke="#1f242b" stroke-width="4.5"/>
+                <line x1="24" y1="240" x2="272" y2="240" stroke="#256f6c" stroke-width="6.5"/>
+                <rect x="284" y="22" width="250" height="142" fill="#f1f3f4" stroke="#1f242b" stroke-width="4.5"/>
+                <rect x="284" y="169" width="86" height="71" fill="#f1f3f4" stroke="#1f242b" stroke-width="4"/>
+                <rect x="375" y="169" width="159" height="71" fill="#f4eee3" stroke="#1f242b" stroke-width="4"/>
+                <rect x="284" y="245" width="250" height="106" fill="#f1f3f4" stroke="#1f242b" stroke-width="4.5"/>
+
+                <!-- FINESTRE (muri esterni) -->
+                <g fill="#ffffff" stroke="#256f6c" stroke-width="1.3">
+                  <rect x="21" y="56" width="6" height="44"/>
+                  <rect x="21" y="156" width="6" height="42"/>
+                  <rect x="531" y="64" width="6" height="46"/>
+                  <rect x="531" y="186" width="6" height="34"/>
+                  <rect x="531" y="276" width="6" height="44"/>
+                </g>
+
+                <!-- PORTE + ARCHI APERTURA + PORTA SCORREVOLE -->
+                <line x1="272" y1="184" x2="284" y2="184" stroke="#f1f3f4" stroke-width="18"/>
+                <path d="M284 176 L306 176 A22 22 0 0 1 284 198" fill="none" stroke="#8b949e" stroke-width="1" stroke-dasharray="2.5 2"/>
+                <line x1="330" y1="164" x2="360" y2="164" stroke="#f1f3f4" stroke-width="6"/>
+                <path d="M332 164 L332 140 A24 24 0 0 1 356 164" fill="none" stroke="#8b949e" stroke-width="1" stroke-dasharray="2.5 2"/>
+                <line x1="370" y1="186" x2="375" y2="186" stroke="#f4eee3" stroke-width="18"/>
+                <path d="M376 178 L396 178 A20 20 0 0 1 376 198" fill="none" stroke="#8b949e" stroke-width="1" stroke-dasharray="2.5 2"/>
+                <!-- Porta scorrevole Studio -->
+                <line x1="312" y1="242" x2="356" y2="242" stroke="#f1f3f4" stroke-width="7"/>
+                <line x1="308" y1="248" x2="366" y2="248" stroke="#475569" stroke-width="2.2"/>
+
+                <!-- CUCINA DETTAGLIATA (lavello + 4 fuochi + piano + frigo inox + caldaia) -->
+                <g>
+                  <!-- Nicchia caldaia -->
+                  <rect x="27" y="26" width="17" height="22" rx="2" fill="#e5e7eb" stroke="#64748b" stroke-width="1.1"/>
+                  <circle cx="35.5" cy="37" r="3.2" fill="#ffffff" stroke="#64748b" stroke-width="0.9"/>
+                  <!-- Piano cucina 240 cm -->
+                  <rect x="46" y="26" width="118" height="30" rx="2" fill="#ffffff" stroke="#475569" stroke-width="1.3"/>
+                  <!-- Lavello doppia vasca + rubinetto -->
+                  <rect x="52" y="30" width="24" height="20" rx="2" fill="#eef4f7" stroke="#64748b" stroke-width="1"/>
+                  <line x1="64" y1="30" x2="64" y2="50" stroke="#94a3b8" stroke-width="0.9"/>
+                  <circle cx="64" cy="28.5" r="1.6" fill="#475569"/>
+                  <!-- Piano cottura 4 fuochi -->
+                  <rect x="86" y="30" width="32" height="21" rx="2" fill="#f8fafc" stroke="#475569" stroke-width="1"/>
+                  <circle cx="95" cy="36.5" r="3.4" fill="none" stroke="#1f242b" stroke-width="1.2"/>
+                  <circle cx="109" cy="36.5" r="2.7" fill="none" stroke="#1f242b" stroke-width="1.2"/>
+                  <circle cx="95" cy="45" r="2.7" fill="none" stroke="#1f242b" stroke-width="1.2"/>
+                  <circle cx="109" cy="45" r="3.4" fill="none" stroke="#1f242b" stroke-width="1.2"/>
+                  <!-- Frigo Inox -->
+                  <rect x="167" y="26" width="28" height="31" rx="2.5" fill="#475569" stroke="#1f242b" stroke-width="1.3"/>
+                  <line x1="171" y1="54" x2="191" y2="54" stroke="#cbd5e1" stroke-width="1.6"/>
+                  <text x="142" y="44" text-anchor="middle" font-size="7.5" font-weight="700" fill="#475569">Cucina</text>
+                  <text x="181" y="44" text-anchor="middle" font-size="7.2" font-weight="700" fill="#ffffff">Frigo</text>
+                </g>
+
+                <!-- MOBILE TV + TV 55" (parete Est Soggiorno) -->
+                <g>
+                  <rect x="250" y="92" width="16" height="78" rx="2" fill="#ffffff" stroke="#475569" stroke-width="1.2"/>
+                  <line x1="250" y1="118" x2="266" y2="118" stroke="#cbd5e1" stroke-width="0.9"/>
+                  <line x1="250" y1="144" x2="266" y2="144" stroke="#cbd5e1" stroke-width="0.9"/>
+                  <rect x="265" y="102" width="4.5" height="58" rx="1" fill="#1f242b"/>
+                  <text x="242" y="134" text-anchor="end" font-size="8" font-weight="800" fill="#1f242b">TV</text>
+                </g>
+
+                <!-- BAGNO DETTAGLIATO (lavatrice + box doccia + bidet + WC + lavabo) -->
+                <g>
+                  <!-- Lavatrice -->
+                  <rect x="380" y="206" width="28" height="29" rx="2.5" fill="#ffffff" stroke="#475569" stroke-width="1.2"/>
+                  <circle cx="394" cy="221" r="8.5" fill="#eef4f7" stroke="#64748b" stroke-width="1"/>
+                  <!-- Box doccia vetro -->
+                  <rect x="413" y="201" width="54" height="34" rx="2.5" fill="#d9edf6" stroke="#3b7899" stroke-width="1.3"/>
+                  <line x1="413" y1="201" x2="467" y2="235" stroke="#93c5dd" stroke-width="0.9" stroke-dasharray="3 2"/>
+                  <circle cx="440" cy="218" r="2.8" fill="#ffffff" stroke="#3b7899" stroke-width="1"/>
+                  <text x="440" y="231" text-anchor="middle" font-size="7" font-weight="700" fill="#1e4e68">Doccia</text>
+                  <!-- Bidet & WC -->
+                  <rect x="474" y="211" width="18" height="23" rx="8" fill="#ffffff" stroke="#475569" stroke-width="1.1"/>
+                  <ellipse cx="483" cy="223" rx="5" ry="6.5" fill="#f1f5f9" stroke="#94a3b8" stroke-width="0.9"/>
+                  <rect x="498" y="209" width="20" height="25" rx="9" fill="#ffffff" stroke="#475569" stroke-width="1.1"/>
+                  <ellipse cx="508" cy="223" rx="6" ry="7.5" fill="#f1f5f9" stroke="#94a3b8" stroke-width="0.9"/>
+                  <!-- Mobile lavabo -->
+                  <rect x="488" y="173" width="38" height="20" rx="2" fill="#ede6d4" stroke="#64748b" stroke-width="1.1"/>
+                  <ellipse cx="507" cy="183" rx="11" ry="6" fill="#ffffff" stroke="#64748b" stroke-width="1"/>
+                </g>
+
+                <!-- CAMERA MATRIMONIALE DETTAGLIATA (armadio specchi + letto + cuscini + comodini + abat-jour + cassettiera) -->
+                <g>
+                  <!-- Armadio 6 ante (2 specchi centrali) -->
+                  <rect x="289" y="30" width="28" height="126" rx="2" fill="#ffffff" stroke="#475569" stroke-width="1.3"/>
+                  <rect x="312" y="72" width="5" height="42" fill="#cfe4ee" stroke="#5b8ca8" stroke-width="0.9"/>
+                  <line x1="289" y1="51" x2="317" y2="51" stroke="#cbd5e1" stroke-width="0.9"/>
+                  <line x1="289" y1="72" x2="317" y2="72" stroke="#94a3b8" stroke-width="0.9"/>
+                  <line x1="289" y1="93" x2="317" y2="93" stroke="#94a3b8" stroke-width="0.9"/>
+                  <line x1="289" y1="114" x2="317" y2="114" stroke="#94a3b8" stroke-width="0.9"/>
+                  <line x1="289" y1="135" x2="317" y2="135" stroke="#cbd5e1" stroke-width="0.9"/>
+                  <text x="303" y="96" text-anchor="middle" font-size="7.5" font-weight="700" fill="#475569" transform="rotate(-90 303 96)">Armadio</text>
+                  <!-- Comodino SX + abat-jour gialla -->
+                  <rect x="350" y="28" width="21" height="19" rx="2" fill="#ffffff" stroke="#475569" stroke-width="1.1"/>
+                  <circle cx="360.5" cy="37.5" r="4.5" fill="#facc15" stroke="#a16207" stroke-width="1"/>
+                  <!-- Letto matrimoniale con testiera, 2 guanciali e risvolto -->
+                  <rect x="374" y="27" width="84" height="98" rx="4" fill="#ffffff" stroke="#334155" stroke-width="1.5"/>
+                  <rect x="374" y="27" width="84" height="7" rx="2" fill="#cbd5e1" stroke="#475569" stroke-width="1"/>
+                  <rect x="382" y="38" width="31" height="17" rx="4" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.1"/>
+                  <rect x="419" y="38" width="31" height="17" rx="4" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.1"/>
+                  <path d="M374 68 H458" stroke="#64748b" stroke-width="1.2"/>
+                  <rect x="375" y="68" width="82" height="56" rx="2" fill="#f1f5f9"/>
+                  <text x="416" y="100" text-anchor="middle" font-size="8" font-weight="700" fill="#334155">Letto mat.</text>
+                  <!-- Comodino DX + abat-jour gialla -->
+                  <rect x="461" y="28" width="21" height="19" rx="2" fill="#ffffff" stroke="#475569" stroke-width="1.1"/>
+                  <circle cx="471.5" cy="37.5" r="4.5" fill="#facc15" stroke="#a16207" stroke-width="1"/>
+                  <!-- Cassettiera -->
+                  <rect x="488" y="138" width="38" height="20" rx="2" fill="#ffffff" stroke="#475569" stroke-width="1.1"/>
+                </g>
+
+                <!-- LETTO SINGOLO STUDIO (comune a entrambi) -->
+                <g>
+                  <rect x="294" y="295" width="96" height="48" rx="4" fill="#2c3e50" stroke="#1f242b" stroke-width="1.4"/>
+                  <rect x="294" y="295" width="7" height="48" rx="2" fill="#1f242b"/>
+                  <rect x="304" y="303" width="16" height="32" rx="3" fill="#ffffff" stroke="#94a3b8" stroke-width="1"/>
+                  <line x1="326" y1="295" x2="326" y2="343" stroke="#1e293b" stroke-width="1.2"/>
+                  <text x="357" y="322" text-anchor="middle" font-size="8" font-weight="700" fill="#ffffff">Letto ospiti</text>
+                </g>
+
+                <!-- LAYER DINAMICO: STATO ATTUALE -->
+                <g id="svgLayerAttuale">
+                  <!-- Carrellino cucina -->
+                  <rect x="200" y="27" width="24" height="18" rx="2" fill="#ffffff" stroke="#64748b" stroke-width="1.1"/>
+                  <!-- Tavolo + 4 sedie -->
+                  <rect x="50" y="96" width="16" height="8" rx="3" fill="#e2e8f0" stroke="#64748b" stroke-width="1"/>
+                  <rect x="78" y="96" width="16" height="8" rx="3" fill="#e2e8f0" stroke="#64748b" stroke-width="1"/>
+                  <rect x="50" y="142" width="16" height="8" rx="3" fill="#e2e8f0" stroke="#64748b" stroke-width="1"/>
+                  <rect x="78" y="142" width="16" height="8" rx="3" fill="#e2e8f0" stroke="#64748b" stroke-width="1"/>
+                  <rect x="42" y="104" width="60" height="38" rx="3" fill="#ffffff" stroke="#334155" stroke-width="1.4"/>
+                  <text x="72" y="126" text-anchor="middle" font-size="8" font-weight="700" fill="#334155">Tavolo</text>
+                  <!-- Divano 3 posti salvia con schienale, braccioli e 2 cuscini -->
+                  <rect x="104" y="185" width="114" height="46" rx="6" fill="#7b8d84" stroke="#2c3a34" stroke-width="1.6"/>
+                  <rect x="104" y="217" width="114" height="14" rx="4" fill="#687a71" stroke="#2c3a34" stroke-width="1.1"/>
+                  <rect x="104" y="187" width="14" height="42" rx="4" fill="#687a71" stroke="#2c3a34" stroke-width="1.1"/>
+                  <rect x="204" y="187" width="14" height="42" rx="4" fill="#687a71" stroke="#2c3a34" stroke-width="1.1"/>
+                  <line x1="161" y1="186" x2="161" y2="217" stroke="#2c3a34" stroke-width="1.1"/>
+                  <text x="161" y="206" text-anchor="middle" font-size="8.5" font-weight="800" fill="#ffffff">Divano</text>
+                  <!-- Scrivania esistente + sedia -->
+                  <circle cx="461" cy="292" r="10" fill="#475569" stroke="#1f242b" stroke-width="1.2"/>
+                  <rect x="424" y="303" width="76" height="35" rx="3" fill="#374151" stroke="#1f242b" stroke-width="1.4"/>
+                  <text x="462" y="324" text-anchor="middle" font-size="8" font-weight="700" fill="#ffffff">Scrivania</text>
+                </g>
+
+                <!-- LAYER DINAMICO: PROPOSTA A -->
+                <g id="svgLayerProposta" style="display:none;">
+                  <!-- Colonna dispensa + Pianta ingresso -->
+                  <rect x="199" y="27" width="30" height="22" rx="2" fill="#ffffff" stroke="#256f6c" stroke-width="1.4"/>
+                  <circle cx="251" cy="36" r="9.5" fill="#4e7a51" stroke="#2f5232" stroke-width="1.2"/>
+                  <circle cx="251" cy="36" r="4" fill="#77a67a"/>
+                  <!-- Tavolo ruotato + 4 sedie -->
+                  <rect x="31" y="106" width="8" height="16" rx="3" fill="#e2e8f0" stroke="#64748b" stroke-width="1"/>
+                  <rect x="31" y="132" width="8" height="16" rx="3" fill="#e2e8f0" stroke="#64748b" stroke-width="1"/>
+                  <rect x="75" y="106" width="8" height="16" rx="3" fill="#e2e8f0" stroke="#64748b" stroke-width="1"/>
+                  <rect x="75" y="132" width="8" height="16" rx="3" fill="#e2e8f0" stroke="#64748b" stroke-width="1"/>
+                  <rect x="39" y="96" width="36" height="60" rx="3" fill="#ffffff" stroke="#334155" stroke-width="1.4"/>
+                  <text x="57" y="129" text-anchor="middle" font-size="7.5" font-weight="700" fill="#334155">Tavolo</text>
+                  <!-- Tappeto caldo -->
+                  <rect x="150" y="84" width="76" height="106" rx="4" fill="#e5d9c6" stroke="#bfa684" stroke-width="1.2"/>
+                  <rect x="155" y="89" width="66" height="96" rx="2" fill="none" stroke="#c9b292" stroke-width="0.9" stroke-dasharray="3 2"/>
+                  <!-- Divano frontale a TV (schienale a Ovest, 2 cuscini a Est) -->
+                  <rect x="108" y="82" width="46" height="112" rx="6" fill="#7b8d84" stroke="#1f242b" stroke-width="1.6"/>
+                  <rect x="108" y="82" width="14" height="112" rx="4" fill="#687a71" stroke="#1f242b" stroke-width="1.1"/>
+                  <rect x="110" y="82" width="42" height="13" rx="4" fill="#687a71" stroke="#1f242b" stroke-width="1.1"/>
+                  <rect x="110" y="181" width="42" height="13" rx="4" fill="#687a71" stroke="#1f242b" stroke-width="1.1"/>
+                  <line x1="122" y1="138" x2="154" y2="138" stroke="#1f242b" stroke-width="1.1"/>
+                  <text x="137" y="141" text-anchor="middle" font-size="8" font-weight="800" fill="#ffffff" transform="rotate(-90 137 141)">Divano</text>
+                  <!-- Tavolino rovere -->
+                  <rect x="176" y="114" width="24" height="46" rx="3" fill="#c49b6c" stroke="#6f512e" stroke-width="1.3"/>
+                  <!-- Lampada da terra calda -->
+                  <circle cx="242" cy="222" r="10" fill="rgba(250, 204, 21, 0.35)"/>
+                  <circle cx="242" cy="222" r="5.5" fill="#eab308" stroke="#854d0e" stroke-width="1.2"/>
+                  <!-- Quota passaggio 76 cm -->
+                  <line x1="131" y1="196" x2="131" y2="236" stroke="#256f6c" stroke-width="1.8" stroke-dasharray="3 2"/>
+                  <rect x="96" y="208" width="70" height="17" rx="4" fill="#256f6c"/>
+                  <text x="131" y="219.5" text-anchor="middle" font-size="9" font-weight="800" fill="#ffffff">76 cm ok</text>
+                  <!-- Studio Pro: libreria nicchia + credenza + scrivania gaming doppio monitor + sedia -->
+                  <rect x="478" y="250" width="46" height="16" rx="2" fill="#ffffff" stroke="#256f6c" stroke-width="1.5"/>
+                  <line x1="493" y1="250" x2="493" y2="266" stroke="#94a3b8" stroke-width="0.9"/>
+                  <line x1="509" y1="250" x2="509" y2="266" stroke="#94a3b8" stroke-width="0.9"/>
+                  <text x="501" y="261" text-anchor="middle" font-size="6.8" font-weight="800" fill="#174c4a">Libreria</text>
+                  <rect x="404" y="250" width="60" height="15" rx="2" fill="#ffffff" stroke="#64748b" stroke-width="1.1"/>
+                  <!-- Sedia ergonomica -->
+                  <circle cx="468" cy="291" r="10.5" fill="#1f242b"/>
+                  <circle cx="468" cy="291" r="6" fill="#475569"/>
+                  <!-- Scrivania 160x75 con doppio monitor -->
+                  <rect x="424" y="303" width="84" height="38" rx="3" fill="#c49b6c" stroke="#4a351c" stroke-width="1.4"/>
+                  <rect x="435" y="328" width="28" height="5" rx="1" fill="#1f242b"/>
+                  <rect x="468" y="328" width="28" height="5" rx="1" fill="#1f242b"/>
+                  <rect x="454" y="314" width="22" height="7" rx="1.5" fill="#334155"/>
+                  <text x="466" y="313" text-anchor="middle" font-size="7.8" font-weight="800" fill="#3a2813">Scrivania</text>
+                </g>
+
+                <!-- ETICHETTE STANZE (posizionate fuori dagli arredi) -->
+                <text x="148" y="72" text-anchor="middle" font-size="10" font-weight="800" fill="#1f242b">Soggiorno · 21,4 mq</text>
+                <text x="416" y="152" text-anchor="middle" font-size="9.5" font-weight="800" fill="#1f242b">Camera · 14,0 mq</text>
+                <text x="430" y="188" text-anchor="middle" font-size="9" font-weight="800" fill="#1f242b">Bagno</text>
+                <text x="328" y="210" text-anchor="middle" font-size="8.5" font-weight="700" fill="#525a65">Dis.</text>
+                <text x="342" y="276" text-anchor="middle" font-size="9.5" font-weight="800" fill="#1f242b">Studio · 10,9 mq</text>
+              </svg>
+            </div>
+          </div>
+
+          <div class="viewer-caption-bar">
+            <div class="viewer-note" id="heroPresetNote">
+              <strong>Stato Attuale:</strong> gli spazi reali così come sono nelle foto, in scala 1:1 cm.
+            </div>
+            <a href="./demo/trilocale-demo/index.html" class="btn btn-primary btn-sm" data-demo-link>
+              <span>Esplora in 3D</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </a>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 3. COME FUNZIONA (3 STEP) -->
+    <section class="section section-alt" id="come-funziona">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">Come funziona</span>
+          <h2>Dal materiale che hai già al link pronto per i clienti</h2>
+          <p>Nessuna visita sul posto, nessuna attrezzatura speciale e zero software da installare.</p>
+        </div>
+
+        <div class="steps-grid">
+          <article class="step-card">
+            <div class="step-top">
+              <span class="step-num">01</span>
+              <svg class="step-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+            </div>
+            <h3>Invii planimetria + 8–15 foto</h3>
+            <p>Ci mandi su WhatsApp o via email la piantina (catastale o quotata) e le foto fatte col telefono, più 2 righe su cosa vuoi valorizzare.</p>
+          </article>
+
+          <article class="step-card">
+            <div class="step-top">
+              <span class="step-num">02</span>
+              <svg class="step-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+            </div>
+            <h3>Ricostruzione 2D+3D + scenari d'uso</h3>
+            <p>Modelliamo muri, finestre, colori reali e Stato Attuale bloccando gli impianti fissi, poi progettiamo 1–3 layout funzionali verificati per collisioni e passaggi (≥ 70 cm).</p>
+          </article>
+
+          <article class="step-card">
+            <div class="step-top">
+              <span class="step-num">03</span>
+              <svg class="step-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+            </div>
+            <h3>Consegna link, QR e &lt;iframe&gt;</h3>
+            <p>Ricevi il link HTTPS da inviare in chat, il QR Code pronto da stampare sul cartello vetrina e il codice embed per il tuo sito web.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. BOX DEMO LIVE — DALLE FOTO REALI AL RISULTATO 3D -->
+    <section class="section" id="demo-live">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">Caso reale · Trilocale 53 mq</span>
+          <h2>Dalle foto originali al tour 2D+3D con scenari pronti</h2>
+          <p>L'80% degli acquirenti fatica a immaginare come sfruttare una casa vuota o stretta: mostriamo subito lo Stato Attuale più 1–3 <strong>layout funzionali</strong> verificati al centimetro (non stili decorativi astratti, ma soluzioni concrete per diversi modi di vivere la casa).</p>
+        </div>
+
+        <div class="transform-card">
+          <!-- Colonna sinistra: input reali ricevuti -->
+          <div class="transform-col">
+            <div class="transform-hdr">
+              <span class="transform-label">1. Cosa abbiamo ricevuto</span>
+              <span style="font-size:12px; font-weight:700; color:var(--muted);">Planimetria + foto telefono</span>
+            </div>
+            <div class="input-mosaic">
+              <figure class="input-tile tile-plan">
+                <img src="./assets/input-planimetria.jpg" alt="Planimetria quotata di partenza del trilocale 53 mq" loading="lazy">
+                <figcaption>Planimetria</figcaption>
+              </figure>
+              <figure class="input-tile">
+                <img src="./assets/input-cucina.jpg" alt="Foto originale della cucina e del frigorifero" loading="lazy">
+                <figcaption>Cucina</figcaption>
+              </figure>
+              <figure class="input-tile">
+                <img src="./assets/input-divano.jpg" alt="Foto originale del divano salvia contro la parete verde ottanio" loading="lazy">
+                <figcaption>Divano ottanio</figcaption>
+              </figure>
+              <figure class="input-tile">
+                <img src="./assets/input-camera.jpg" alt="Foto originale della camera matrimoniale" loading="lazy">
+                <figcaption>Camera</figcaption>
+              </figure>
+            </div>
+            <p class="result-caption">Nessun sopralluogo e nessun fotografo: bastano la piantina e gli scatti che hai già in scheda annuncio.</p>
+          </div>
+
+          <!-- Freccia centrale -->
+          <div class="transform-arrow" aria-hidden="true">
+            <span class="transform-arrow-badge">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </span>
+          </div>
+
+          <!-- Colonna destra: risultato consegnato con switch reale -->
+          <div class="transform-col">
+            <div class="transform-hdr">
+              <span class="transform-label transform-label-accent">2. Risultato consegnato</span>
+              <div class="result-tabs" role="group" aria-label="Cambia vista del risultato 3D">
+                <button type="button" class="active" data-res-tab="attuale" aria-pressed="true">Stato Attuale</button>
+                <button type="button" data-res-tab="proposta" aria-pressed="false">Proposta A</button>
+                <button type="button" data-res-tab="plastico" aria-pressed="false">Plastico 3D</button>
+              </div>
+            </div>
+
+            <div class="result-stage">
+              <img id="resultPreviewImg" src="./assets/result-attuale.jpg" alt="Screenshot reale del viewer 3D in modalità Stato Attuale">
+            </div>
+
+            <p class="result-caption" id="resultPreviewCaption">
+              <strong>Stato Attuale (POV):</strong> cucina, parete ottanio, mobile TV e divano salvia ricostruiti fedelmente dalle foto in scala 1:1 cm.
+            </p>
+
+            <div class="result-actions">
+              <a href="./demo/trilocale-demo/index.html" class="btn btn-primary" id="btnExploreResult" data-demo-link>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M9 21H3v-6"/><path d="M21 3l-7 7"/><path d="M3 21l7-7"/></svg>
+                <span>Apri e cammina in 3D</span>
+              </a>
+              <button type="button" class="btn" id="btnOpenVideoSecondary">
+                <span>Video demo 25s</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="modes-mini">
+          <div class="mode-box">
+            <span class="mode-ico-wrap" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l9 5-9 5-9-5 9-5z"/><path d="M3 12l9 5 9-5"/><path d="M3 17l9 5 9-5"/></svg>
+            </span>
+            <div>
+              <strong>Plastico 3D</strong>
+              <span>Ruota con 1 dito e cambia altezza muri (Smart, Bassi, Interi) per capire subito tutti gli spazi.</span>
+            </div>
+          </div>
+
+          <div class="mode-box">
+            <span class="mode-ico-wrap" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+            </span>
+            <div>
+              <strong>Vista POV in prima persona</strong>
+              <span>Cammina nelle stanze ad altezza occhi (joystick touch o WASD), apri/chiudi le porte con un click e cambia scenario luce Giorno/Sera.</span>
+            </div>
+          </div>
+
+          <div class="mode-box">
+            <span class="mode-ico-wrap" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/></svg>
+            </span>
+            <div>
+              <strong>Pianta 2D al centimetro</strong>
+              <span>Trascina e ruota i mobili, misura distanze col metro e controlla automaticamente passaggi e porte.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4B. SEZIONE DEDICATA — EDITOR 2D + 3D IN TEMPO REALE -->
+    <section class="section section-alt" id="editor-realtime">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">Non solo un tour da guardare</span>
+          <h2>Modifica in Pianta 2D e guarda il 3D aggiornarsi in tempo reale</h2>
+          <p>Oltre a confrontare le nostre proposte pronte, chi apre il link può progettare liberamente la casa in scala 1:1 cm: sposta, ruota, nasconde o aggiunge mobili e vede subito l'effetto in 3D.</p>
+        </div>
+
+        <div class="editor-showcase">
+          <!-- Sinistra: screenshot reali del viewer con switch -->
+          <div class="editor-visual">
+            <div class="transform-hdr">
+              <span class="transform-label transform-label-accent">Editor interattivo integrato</span>
+              <div class="result-tabs" role="group" aria-label="Scegli schermata dell'editor 2D+3D">
+                <button type="button" class="active" data-ed-tab="split" aria-pressed="true">Split 2D + 3D Live</button>
+                <button type="button" data-ed-tab="mobili" aria-pressed="false">Nascondi / Modifica</button>
+                <button type="button" data-ed-tab="catalogo" aria-pressed="false">+ Aggiungi Mobili</button>
+              </div>
+            </div>
+
+            <div class="editor-stage">
+              <img id="editorPreviewImg" src="./assets/editor-split-2d3d.jpg" alt="Vista Split-Screen con Pianta 2D quotata a sinistra e modello 3D aggiornato in tempo reale a destra">
+            </div>
+
+            <p class="result-caption" id="editorPreviewCaption">
+              <strong>Split-Screen 2D + 3D Live:</strong> trascina o ruota un mobile nella pianta quotata a sinistra e il modello 3D a destra si muove all'istante, con controllo automatico di collisioni e ingombri porte.
+            </p>
+          </div>
+
+          <!-- Destra: le 4 capacità chiave dell'editor -->
+          <div class="editor-features">
+            <ul class="editor-feat-list">
+              <li class="editor-feat-item">
+                <span class="editor-feat-ico" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="12" y1="3" x2="12" y2="21"/></svg>
+                </span>
+                <div>
+                  <strong>Modifica in 2D, vedi subito in 3D</strong>
+                  <p>Sposti o ruoti un divano, un tavolo o una scrivania con calamita e quote al centimetro: la vista 3D accanto si aggiorna in tempo reale.</p>
+                </div>
+              </li>
+
+              <li class="editor-feat-item">
+                <span class="editor-feat-ico" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/><path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/><line x1="1" y1="1" x2="23" y2="23"/></svg>
+                </span>
+                <div>
+                  <strong>Nascondi l'arredo esistente e aggiungi il tuo</strong>
+                  <p>Con un click nascondi o sposti ogni singolo oggetto (anche lampade, sedie e accessori separati), aggiungi nuovi pezzi dal catalogo e ne imposti larghezza, profondità, altezza e colore.</p>
+                </div>
+              </li>
+
+              <li class="editor-feat-item">
+                <span class="editor-feat-ico" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 6H3"/><path d="M10 12H3"/><path d="M10 18H3"/><path d="M17 10v10"/><path d="M14 13l3-3 3 3"/></svg>
+                </span>
+                <div>
+                  <strong>Collisioni, raggi porte e metro 2D</strong>
+                  <p>Il sistema segnala subito se un mobile tocca un muro o blocca una porta, e include un metro libero per misurare qualsiasi parete o passaggio.</p>
+                </div>
+              </li>
+
+              <li class="editor-feat-item">
+                <span class="editor-feat-ico" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+                </span>
+                <div>
+                  <strong>Salva copie, Annulla/Ripeti e confronta</strong>
+                  <p>Ogni visitatore può salvare le proprie prove di arredo nel browser, tornare indietro con un click e confrontarle con Stato Attuale e Proposte.</p>
+                </div>
+              </li>
+            </ul>
+
+            <div class="result-actions">
+              <a href="./demo/trilocale-demo/index.html" class="btn btn-primary" id="btnTryEditor2D" data-demo-link>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="12" y1="3" x2="12" y2="21"/></svg>
+                <span>Prova subito l'Editor 2D + 3D</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. VANTAGGI CONCRETI (AGENZIE & PRIVATI) -->
+    <section class="section" id="vantaggi">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">Perché funziona</span>
+          <h2>Progettato per vendere prima e comprare senza dubbi</h2>
+          <p>A differenza di un render statico o di una foto 360°, qui il cliente verifica dal vivo come vivrebbe la casa.</p>
+        </div>
+
+        <div class="benefits-grid">
+          <article class="benefit-card">
+            <span class="benefit-ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            </span>
+            <div>
+              <h3>Zero sopralluoghi in agenda</h3>
+              <p>Nessun appuntamento da coordinare: lavoriamo direttamente dalle foto e dalla planimetria che hai già in ufficio.</p>
+            </div>
+          </article>
+
+          <article class="benefit-card">
+            <span class="benefit-ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+            </span>
+            <div>
+              <h3>100% browser mobile, senza app</h3>
+              <p>Oltre 7 clienti su 10 aprono l'annuncio da WhatsApp sullo smartphone: il tour parte subito con comandi touch dedicati.</p>
+            </div>
+          </article>
+
+          <article class="benefit-card">
+            <span class="benefit-ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+            </span>
+            <div>
+              <h3>Ideale per case vuote o da ristrutturare</h3>
+              <p>Sblocca bilocali, trilocali (45–80 mq) e immobili datati dove le foto non mostrano il potenziale di una nuova disposizione.</p>
+            </div>
+          </article>
+
+          <article class="benefit-card">
+            <span class="benefit-ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 6H3"/><path d="M10 12H3"/><path d="M10 18H3"/><path d="M17 10v10"/><path d="M14 13l3-3 3 3"/></svg>
+            </span>
+            <div>
+              <h3>Utile anche a chi compra o arreda</h3>
+              <p>L'acquirente o il privato verifica al centimetro se ci stanno armadio, tavolo, divano o seconda postazione smart working.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. LISTINO TRASPARENTE + OFFERTA PILOTA -->
+    <section class="section section-alt" id="listino">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">Listino chiaro</span>
+          <h2>Pacchetti semplici, costi prevedibili per ogni immobile</h2>
+          <p>Prezzi chiari senza abbonamenti mensili obbligatori: paghi solo gli immobili che vuoi valorizzare.</p>
+        </div>
+
+        <div class="pricing-grid">
+          <!-- BASE -->
+          <article class="price-card">
+            <div class="price-hdr">
+              <h3 class="price-name">Base</h3>
+            </div>
+            <div class="price-amount">100–120 € <span>/ immobile</span></div>
+            <p class="price-desc">Perfetto per mettere subito online un immobile vuoto o per verificare un acquisto.</p>
+            <ul class="price-list">
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>Ricostruzione 2D+3D in scala da planimetria e foto</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>Stato Attuale + 1 scenario funzionale verificato al cm</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>Link HTTPS dedicato + QR Code (PNG/SVG)</span>
+              </li>
+            </ul>
+            <a href="#contatti" class="btn" data-wa-link data-wa-plan="Base">Richiedi Base</a>
+          </article>
+
+          <!-- PRO -->
+          <article class="price-card featured">
+            <div class="price-hdr">
+              <h3 class="price-name">Pro</h3>
+              <span class="price-tag">Consigliato</span>
+            </div>
+            <div class="price-amount">150–180 € <span>/ immobile</span></div>
+            <p class="price-desc">Il formato ideale per l'agenzia: più scenari d'uso e brand personalizzato sull'annuncio.</p>
+            <ul class="price-list">
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>Tutto il pacchetto Base incluso</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>Fino a <strong>3 scenari d'uso</strong> (es. Coppia + Smart Working / Famiglia / Zero lavori) con note per le visite</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>Logo, colore agenzia e bottone WhatsApp diretto</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>Snippet &lt;iframe&gt; per sito + 1 giro di modifiche incluso</span>
+              </li>
+            </ul>
+            <a href="#contatti" class="btn btn-primary" data-wa-link data-wa-plan="Pro">Scegli Pro</a>
+          </article>
+
+          <!-- PACCHETTO 5 IMMOBILI -->
+          <article class="price-card">
+            <div class="price-hdr">
+              <h3 class="price-name">Pacchetto 5 Immobili</h3>
+            </div>
+            <div class="price-amount">500–600 € <span>/ 5 case</span></div>
+            <p class="price-desc">Per agenzie indipendenti che vogliono distinguersi su più incarichi in portafoglio.</p>
+            <ul class="price-list">
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>5 tour completi (configurazione Pro o mista)</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>Template brand agenzia già pronto per ogni consegna</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>QR Code, link brevi e supporto prioritario</span>
+              </li>
+            </ul>
+            <a href="#contatti" class="btn" data-wa-link data-wa-plan="Pacchetto 5">Richiedi Pacchetto</a>
+          </article>
+        </div>
+
+        <div class="pilot-banner">
+          <div>
+            <strong>Offerta pilota per agenzie locali: prima prova gratuita su 1 immobile difficile</strong>
+            <p>Hai un appartamento vuoto, da ristrutturare o con una stanza stretta che i clienti faticano a capire? Prepariamo il primo tour gratuitamente così testi la reazione reale alle visite.</p>
+          </div>
+          <a href="#contatti" class="btn btn-dark" data-wa-link data-wa-plan="Prova Gratuita">Prenota la prova gratuita</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. COSA SERVE PER INIZIARE -->
+    <section class="section" id="cosa-serve">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">Zero attrito</span>
+          <h2>Cosa ci serve da te per partire subito</h2>
+          <p>Bastano tre cose che hai già pronte sul telefono o in scheda annuncio.</p>
+        </div>
+
+        <div class="inputs-grid">
+          <div class="input-item">
+            <span class="input-check" aria-hidden="true">1</span>
+            <div>
+              <strong>Planimetria (anche catastale)</strong>
+              <span>Meglio se quotata, oppure accompagnata da 2–3 misure di controllo prese col metro.</span>
+            </div>
+          </div>
+
+          <div class="input-item">
+            <span class="input-check" aria-hidden="true">2</span>
+            <div>
+              <strong>8–15 foto delle stanze</strong>
+              <span>Vanno benissimo scatti fatti con lo smartphone per cogliere luci, infissi, colori e arredi esistenti.</span>
+            </div>
+          </div>
+
+          <div class="input-item">
+            <span class="input-check" aria-hidden="true">3</span>
+            <div>
+              <strong>2 righe sull'obiettivo</strong>
+              <span>Es. &ldquo;Mostrare che nella cameretta ci stanno sia il letto che la scrivania&rdquo; oppure &ldquo;ipotesi open space&rdquo;.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. CTA FINALE -->
+    <section class="section" id="contatti">
+      <div class="container">
+        <div class="cta-band">
+          <div>
+            <h2>Vuoi provarlo su un tuo immobile questa settimana?</h2>
+            <p>Scrivici su WhatsApp con planimetria e foto: ti confermiamo subito la fattibilità e prepariamo la tua demo interattiva pronta da condividere.</p>
+          </div>
+          <div class="cta-actions">
+            <a href="#contatti" class="btn btn-primary" data-wa-link>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+              <span>Scrivici su WhatsApp</span>
+            </a>
+            <a href="./demo/trilocale-demo/index.html" class="btn btn-ghost-light" data-demo-link>
+              <span>Apri la Demo Live</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-row">
+        <div>
+          <strong data-cfg="brandName">Planner3D</strong> · <span data-cfg="brandTagline">Tour Interattivi 2D+3D</span>
+        </div>
+        <div class="footer-links">
+          <a href="./demo/trilocale-demo/index.html" data-demo-link>Demo Live 53 mq</a>
+          <a href="#listino">Listino</a>
+          <a href="#contatti" data-wa-link>Contatti</a>
+        </div>
+      </div>
+      <div>
+        Simulazione indicativa non contrattuale, verificare sempre le misure in loco prima di acquisti d'arredo o interventi edilizi.
+      </div>
+    </div>
+  </footer>
+
+  <!-- MODALE VIDEO DEMO 25s -->
+  <div class="modal-backdrop" id="videoModal" role="dialog" aria-modal="true" aria-labelledby="videoModalTitle" aria-hidden="true">
+    <div class="modal-card">
+      <div class="modal-hdr">
+        <h3 id="videoModalTitle">Video demo 25s da smartphone</h3>
+        <button type="button" class="modal-close" data-close-modal="videoModal" aria-label="Chiudi finestra">&times;</button>
+      </div>
+      <div class="modal-body" id="videoModalBody">
+        <!-- Popolato in base a SITE_CONFIG.videoUrl -->
+      </div>
+    </div>
+  </div>
+
+  <!-- MODALE CONTATTO / WHATSAPP FALLBACK -->
+  <div class="modal-backdrop" id="contactModal" role="dialog" aria-modal="true" aria-labelledby="contactModalTitle" aria-hidden="true">
+    <div class="modal-card">
+      <div class="modal-hdr">
+        <h3 id="contactModalTitle">Contatta Planner3D</h3>
+        <button type="button" class="modal-close" data-close-modal="contactModal" aria-label="Chiudi finestra">&times;</button>
+      </div>
+      <div class="modal-body" id="contactModalBody">
+        <!-- Popolato in base a SITE_CONFIG -->
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* =====================================================================
+       CONFIGURAZIONE CENTRALIZZATA (aggiorna questi valori prima del lancio)
+       ===================================================================== */
+    const SITE_CONFIG = {
+      brandName: "Planner3D",
+      brandTagline: "Tour Interattivi 2D+3D",
+      // Inserisci il numero WhatsApp in formato internazionale senza +, es. "393331234567"
+      whatsappNumber: "",
+      whatsappMessage: "Ciao! Vorrei informazioni per realizzare un tour 2D+3D interattivo (o prenotare la prova gratuita su un immobile).",
+      email: "",
+      // Percorso pubblico alla demo (in locale dentro /sito/ viene risolto automaticamente a ../demo/trilocale-demo/index.html)
+      demoUrl: "./demo/trilocale-demo/index.html",
+      // Opzionale: percorso al video MP4 verticale da 25s (es. "./demo-25s.mp4")
+      videoUrl: "",
+      videoPoster: "./og-preview.png"
+    };
+
+    (function initLanding() {
+      // Adatta i link relativi quando la pagina viene aperta da /sito/ in sviluppo locale
+      const isLocalSitoSubdir = /\/sito(\/|$)/i.test(window.location.pathname);
+      const resolvedDemoUrl = (isLocalSitoSubdir && SITE_CONFIG.demoUrl.startsWith("./demo/"))
+        ? "../" + SITE_CONFIG.demoUrl.slice(2)
+        : SITE_CONFIG.demoUrl;
+
+      document.querySelectorAll("[data-cfg='brandName']").forEach(function (el) {
+        el.textContent = SITE_CONFIG.brandName;
+      });
+      document.querySelectorAll("[data-cfg='brandTagline']").forEach(function (el) {
+        el.textContent = SITE_CONFIG.brandTagline;
+      });
+      document.querySelectorAll("[data-demo-link]").forEach(function (el) {
+        el.setAttribute("href", resolvedDemoUrl);
+      });
+
+      // Hero interactive preset switcher (Stato Attuale vs Proposta A)
+      const btnAttuale = document.getElementById("btnPrevAttuale");
+      const btnProposta = document.getElementById("btnPrevProposta");
+      const layerAttuale = document.getElementById("svgLayerAttuale");
+      const layerProposta = document.getElementById("svgLayerProposta");
+      const presetBadge = document.getElementById("heroPresetBadge");
+      const presetNote = document.getElementById("heroPresetNote");
+
+      function setHeroPreset(mode) {
+        const isProp = mode === "proposta";
+        btnAttuale.classList.toggle("active", !isProp);
+        btnProposta.classList.toggle("active", isProp);
+        btnAttuale.setAttribute("aria-pressed", String(!isProp));
+        btnProposta.setAttribute("aria-pressed", String(isProp));
+        layerAttuale.style.display = isProp ? "none" : "inline";
+        layerProposta.style.display = isProp ? "inline" : "none";
+        presetBadge.textContent = isProp ? "Proposta A · Studio Pro" : "Layout attuale";
+        presetNote.innerHTML = isProp
+          ? "<strong>Proposta A:</strong> divano frontale alla TV con corridoio da 76 cm verificato e studio/ospiti completo."
+          : "<strong>Stato Attuale:</strong> gli spazi reali così come sono nelle foto, in scala 1:1 cm.";
+      }
+
+      if (btnAttuale && btnProposta) {
+        btnAttuale.addEventListener("click", function () { setHeroPreset("attuale"); });
+        btnProposta.addEventListener("click", function () { setHeroPreset("proposta"); });
+      }
+
+      // Switcher "Risultato consegnato" (Stato Attuale / Proposta A / Plastico 3D)
+      const RESULT_VIEWS = {
+        attuale: {
+          img: "./assets/result-attuale.jpg",
+          alt: "Screenshot reale del viewer 3D in modalità Stato Attuale",
+          caption: "<strong>Stato Attuale (POV):</strong> cucina, parete ottanio, mobile TV e divano salvia ricostruiti fedelmente dalle foto in scala 1:1 cm.",
+          query: "?preset=stato_attuale&vista=pov"
+        },
+        proposta: {
+          img: "./assets/result-proposta-a.jpg",
+          alt: "Screenshot reale del viewer 3D con la Proposta A di arredo",
+          caption: "<strong>Proposta A (POV):</strong> stessa stanza, divano ruotato di fronte alla TV con tavolino, lampada da terra e colonna dispensa — zero lavori su prese e impianti.",
+          query: "?preset=proposta_a&vista=pov"
+        },
+        plastico: {
+          img: "./assets/result-plastico.jpg",
+          alt: "Screenshot reale della vista Plastico 3D dell'intero appartamento",
+          caption: "<strong>Plastico 3D (vista d'insieme):</strong> l'intero trilocale da 53 mq con muri tagliati per leggere subito distribuzione, arredi e passaggi in tutte e 5 le stanze.",
+          query: "?preset=proposta_a&vista=plastico&wmode=cutaway"
+        }
+      };
+
+      const resImg = document.getElementById("resultPreviewImg");
+      const resCaption = document.getElementById("resultPreviewCaption");
+      const btnExploreResult = document.getElementById("btnExploreResult");
+      const resTabs = document.querySelectorAll("[data-res-tab]");
+
+      function setResultTab(key) {
+        const cfg = RESULT_VIEWS[key];
+        if (!cfg || !resImg || !resCaption) return;
+        resTabs.forEach(function (b) {
+          const active = b.getAttribute("data-res-tab") === key;
+          b.classList.toggle("active", active);
+          b.setAttribute("aria-pressed", String(active));
+        });
+        resImg.src = cfg.img;
+        resImg.alt = cfg.alt;
+        resCaption.innerHTML = cfg.caption;
+        if (btnExploreResult) {
+          btnExploreResult.setAttribute("href", resolvedDemoUrl + cfg.query);
+        }
+      }
+
+      if (resTabs.length) {
+        resTabs.forEach(function (b) {
+          b.addEventListener("click", function () {
+            setResultTab(b.getAttribute("data-res-tab"));
+          });
+        });
+        setResultTab("attuale");
+      }
+
+      // Switcher "Editor 2D + 3D in tempo reale"
+      const EDITOR_VIEWS = {
+        split: {
+          img: "./assets/editor-split-2d3d.jpg",
+          alt: "Vista Split-Screen con Pianta 2D quotata a sinistra e modello 3D aggiornato in tempo reale a destra",
+          caption: "<strong>Split-Screen 2D + 3D Live:</strong> trascina o ruota un mobile nella pianta quotata a sinistra e il modello 3D a destra si muove all'istante, con controllo automatico di collisioni e ingombri porte.",
+          query: "?preset=proposta_a&vista=plastico&wmode=cutaway&open2d=1"
+        },
+        mobili: {
+          img: "./assets/editor-mobili.jpg",
+          alt: "Pannello Mobili laterale per nascondere, selezionare o modificare ogni singolo arredo",
+          caption: "<strong>Nascondi e personalizza i mobili:</strong> spegni gli arredi esistenti per vedere la stanza vuota, blocca gli impianti fissi o cambia dimensioni (cm) e colore di ogni pezzo.",
+          query: "?preset=proposta_a&vista=pov&dock=items"
+        },
+        catalogo: {
+          img: "./assets/editor-catalogo.jpg",
+          alt: "Pannello + Aggiungi con il catalogo mobili pronti da inserire nelle stanze",
+          caption: "<strong>Aggiungi nuovi mobili dal catalogo:</strong> inserisci divani, letti, scrivanie, armadi, librerie o tavoli e posizionali subito in scala reale nella stanza.",
+          query: "?preset=proposta_a&vista=pov&dock=catalog"
+        }
+      };
+
+      const edImg = document.getElementById("editorPreviewImg");
+      const edCaption = document.getElementById("editorPreviewCaption");
+      const btnTryEditor2D = document.getElementById("btnTryEditor2D");
+      const edTabs = document.querySelectorAll("[data-ed-tab]");
+
+      function setEditorTab(key) {
+        const cfg = EDITOR_VIEWS[key];
+        if (!cfg || !edImg || !edCaption) return;
+        edTabs.forEach(function (b) {
+          const active = b.getAttribute("data-ed-tab") === key;
+          b.classList.toggle("active", active);
+          b.setAttribute("aria-pressed", String(active));
+        });
+        edImg.src = cfg.img;
+        edImg.alt = cfg.alt;
+        edCaption.innerHTML = cfg.caption;
+        if (btnTryEditor2D) {
+          btnTryEditor2D.setAttribute("href", resolvedDemoUrl + cfg.query);
+        }
+      }
+
+      if (edTabs.length) {
+        edTabs.forEach(function (b) {
+          b.addEventListener("click", function () {
+            setEditorTab(b.getAttribute("data-ed-tab"));
+          });
+        });
+        setEditorTab("split");
+      }
+
+      // Gestione modali accessibili
+      let lastFocused = null;
+      function openModal(id) {
+        const modal = document.getElementById(id);
+        if (!modal) return;
+        lastFocused = document.activeElement;
+        modal.classList.add("open");
+        modal.setAttribute("aria-hidden", "false");
+        const closeBtn = modal.querySelector(".modal-close");
+        if (closeBtn) closeBtn.focus();
+      }
+
+      function closeModal(id) {
+        const modal = document.getElementById(id);
+        if (!modal) return;
+        modal.classList.remove("open");
+        modal.setAttribute("aria-hidden", "true");
+        if (lastFocused && typeof lastFocused.focus === "function") {
+          lastFocused.focus();
+        }
+      }
+
+      document.querySelectorAll("[data-close-modal]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          closeModal(btn.getAttribute("data-close-modal"));
+        });
+      });
+
+      document.querySelectorAll(".modal-backdrop").forEach(function (backdrop) {
+        backdrop.addEventListener("click", function (ev) {
+          if (ev.target === backdrop) closeModal(backdrop.id);
+        });
+      });
+
+      document.addEventListener("keydown", function (ev) {
+        if (ev.key === "Escape") {
+          document.querySelectorAll(".modal-backdrop.open").forEach(function (m) {
+            closeModal(m.id);
+          });
+        }
+      });
+
+      // Video Modal
+      function showVideoModal() {
+        const body = document.getElementById("videoModalBody");
+        if (SITE_CONFIG.videoUrl) {
+          body.innerHTML =
+            '<video controls playsinline preload="none" poster="' + SITE_CONFIG.videoPoster + '" style="width:100%; max-height:65dvh; border-radius:12px; background:#1f242b;">' +
+            '<source src="' + SITE_CONFIG.videoUrl + '" type="video/mp4">' +
+            '</video>' +
+            '<div style="margin-top:12px; display:flex; justify-content:flex-end;">' +
+            '<a class="btn btn-primary btn-sm" href="' + resolvedDemoUrl + '">Prova tu la Demo Live</a>' +
+            '</div>';
+        } else {
+          body.innerHTML =
+            '<p>La clip verticale da 25s mostra i 4 passaggi chiave su smartphone; nel frattempo puoi provare direttamente la <strong>Demo Live interattiva</strong> dal tuo schermo:</p>' +
+            '<ul class="storyboard-list">' +
+            '<li><span class="storyboard-time">0–4s</span><strong>Plastico 3D:</strong> rotazione fluida a 1 dito dell’appartamento da 53 mq.</li>' +
+            '<li><span class="storyboard-time">4–10s</span><strong>Vista POV + Luci:</strong> camminata nelle stanze e passaggio Giorno → Sera.</li>' +
+            '<li><span class="storyboard-time">10–17s</span><strong>Confronto Proposte:</strong> switch immediato tra Stato Attuale e Proposte A/B/C.</li>' +
+            '<li><span class="storyboard-time">17–25s</span><strong>Pianta 2D al cm:</strong> trascinamento mobili con quote libere e controllo ingombri.</li>' +
+            '</ul>' +
+            '<div style="display:flex; flex-wrap:wrap; gap:10px; justify-content:flex-end;">' +
+            '<a class="btn btn-primary" href="' + resolvedDemoUrl + '">Apri la Demo Live ora</a>' +
+            '</div>';
+        }
+        openModal("videoModal");
+      }
+
+      const btnOpenVideo = document.getElementById("btnOpenVideo");
+      const btnOpenVideoSec = document.getElementById("btnOpenVideoSecondary");
+      if (btnOpenVideo) btnOpenVideo.addEventListener("click", showVideoModal);
+      if (btnOpenVideoSec) btnOpenVideoSec.addEventListener("click", showVideoModal);
+
+      // WhatsApp links & pre-launch fallback modal
+      function buildWaUrl(planName) {
+        const cleanNum = String(SITE_CONFIG.whatsappNumber || "").replace(/[^\d]/g, "");
+        if (!cleanNum) return "";
+        const suffix = planName ? " (Interessato a: " + planName + ")" : "";
+        return "https://wa.me/" + cleanNum + "?text=" + encodeURIComponent(SITE_CONFIG.whatsappMessage + suffix);
+      }
+
+      document.querySelectorAll("[data-wa-link]").forEach(function (link) {
+        const plan = link.getAttribute("data-wa-plan") || "";
+        const url = buildWaUrl(plan);
+        if (url) {
+          link.setAttribute("href", url);
+          link.setAttribute("target", "_blank");
+          link.setAttribute("rel", "noopener noreferrer");
+        } else {
+          link.addEventListener("click", function (ev) {
+            ev.preventDefault();
+            const body = document.getElementById("contactModalBody");
+            const emailHtml = SITE_CONFIG.email
+              ? '<p>Puoi scriverci a: <a href="mailto:' + SITE_CONFIG.email + '" style="font-weight:700; color:var(--accent);">' + SITE_CONFIG.email + '</a></p>'
+              : "";
+            const msgText = SITE_CONFIG.whatsappMessage + (plan ? " (" + plan + ")" : "");
+            body.innerHTML =
+              '<p>Il link diretto <strong>WhatsApp</strong> non è ancora impostato in questa preview locale.</p>' +
+              emailHtml +
+              '<p style="font-size:12.5px; color:var(--muted);">Per attivare subito il bottone su tutto il sito, inserisci il numero in <code>SITE_CONFIG.whatsappNumber</code> dentro <code>sito/index.html</code>.</p>' +
+              '<div class="copy-box" id="waDraftBox"></div>' +
+              '<div style="display:flex; flex-wrap:wrap; gap:8px; justify-content:flex-end;">' +
+              '<a class="btn btn-sm" href="' + resolvedDemoUrl + '">Apri Demo Live</a>' +
+              '<button type="button" class="btn btn-primary btn-sm" id="btnCopyWaDraft">Copia messaggio tipo</button>' +
+              '</div>';
+            document.getElementById("waDraftBox").textContent = msgText;
+            const copyBtn = document.getElementById("btnCopyWaDraft");
+            copyBtn.addEventListener("click", function () {
+              if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(msgText).then(function () {
+                  copyBtn.textContent = "Messaggio copiato";
+                });
+              }
+            });
+            openModal("contactModal");
+          });
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

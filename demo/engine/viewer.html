@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<title>Planner 3D Interattivo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<div id="app">
+  <div id="workspace">
+    <!-- Collapsible Left Split-Screen: 2D Floorplan Editor -->
+    <div id="pane2d">
+      <div class="toolbar-2d">
+        <div class="toolbar-2d-grp">
+          <button class="btn btn-sm active" id="btnSnap">Calamita: ON</button>
+          <button class="btn btn-sm" id="btnMeasure">Metro</button>
+          <button class="btn btn-sm active" id="btnShowDims">Quote: ON</button>
+          <button class="btn btn-sm" id="btnReset2D">Centra</button>
+          <button class="btn btn-sm" id="btnUndo" title="Annulla (Ctrl+Z)">↶</button>
+          <button class="btn btn-sm" id="btnRedo" title="Ripeti (Ctrl+Y)">↷</button>
+        </div>
+        <div class="toolbar-2d-grp">
+          <div id="statusIssues"></div>
+          <button class="circle-close" id="btnClose2D" title="Chiudi Pianta 2D">×</button>
+        </div>
+      </div>
+      <div class="canvas-wrap-2d">
+        <div class="measure-banner" id="measureBanner">
+          <span>📏 Metro attivo: tocca o clicca 2 punti · Shift = dritto · Esc = esci</span>
+          <button class="btn btn-sm" id="btnClearMeasure">Pulisci</button>
+        </div>
+        <canvas id="canvas2d"></canvas>
+        <div class="hint-2d" id="hint2d">Trascina mobili · R = Ruota 90° · Rotella = Zoom · Destro/Shift = Sposta</div>
+        <div class="bar-2d-selected" id="bar2dSelected">
+          <span class="bar-2d-name" id="bar2dSelName">Mobile</span>
+          <div class="bar-2d-actions">
+            <button class="btn btn-sm" id="btn2dRotL" title="Ruota -90°">↺</button>
+            <button class="btn btn-sm" id="btn2dRotR" title="Ruota +90°">↻</button>
+            <button class="btn btn-sm" id="btn2dLock" title="Blocca / Sblocca">🔒</button>
+            <button class="btn btn-sm primary" id="btn2dDetails" title="Dettagli">Dettagli</button>
+            <button class="circle-close" id="btn2dCloseSel" title="Deseleziona">×</button>
+          </div>
+        </div>
+      </div>
+      <div class="statusbar-2d">
+        <span id="planFooterLabel" style="font-weight:700; color:var(--muted);">Pianta quotata 1:1 cm</span>
+        <span id="statusCoords" style="color:var(--muted); font-weight:600;">Pronto</span>
+      </div>
+    </div>
+
+    <!-- Full-Screen 3D Stage -->
+    <div id="pane3d">
+      <div id="mount3d"></div>
+      <div id="crosshair"></div>
+      <div id="aimPrompt">Click = Muovi visuale col mouse · WASD / Frecce = Cammina · Spazio = Salta</div>
+
+      <!-- Top Floating HUD Row -->
+      <div class="hud-top-row">
+        <div class="hud-left-col">
+          <div id="brandBanner" class="brand-banner">
+            <div class="brand-id">
+              <div id="brandLogo" class="brand-logo">3D</div>
+              <div class="brand-text">
+                <div id="brandName" class="brand-name">Planner3D Demo</div>
+                <div id="brandSubtitle" class="brand-subtitle">Tour Interattivo 2D + 3D</div>
+              </div>
+            </div>
+            <a id="btnBrandContact" class="brand-cta" href="#" target="_blank" rel="noopener noreferrer">Contatta Agenzia</a>
+          </div>
+
+          <div id="hudTopLeft">
+            <button class="hud-icon-btn" id="btnResetView" title="Torna al punto di vista iniziale (R)">⌂</button>
+            <div class="hud-loc-meta">
+              <div class="hud-breadcrumb"><span id="hudBreadcrumbPrefix">DEMO</span> · <span id="hudRoomMq"></span></div>
+              <div class="hud-room-title" id="hudRoomTitle">Soggiorno / Cucina</div>
+            </div>
+            <button class="hud-lights-btn" id="btnOpenLights" title="Pannello Luci (L)">Luci</button>
+          </div>
+        </div>
+
+        <div id="hudTopRight">
+          <div class="mode-switcher" id="modeSwitcher">
+            <button data-view="plastico">Plastico</button>
+            <button data-view="pov" class="active">POV</button>
+            <button data-view="drone">Drone</button>
+          </div>
+          <div class="hud-subbar" id="hudSubbar">
+            <span class="hud-subbar-label">Proposta</span>
+            <select id="hudPresetSelect" title="Cambia proposta di arredo"></select>
+            <div class="wall-seg" id="wallModeSeg" style="display:none;" title="Altezza muri in vista Plastico">
+              <button data-wmode="smart" class="active">Smart</button>
+              <button data-wmode="cutaway">Bassi</button>
+              <button data-wmode="full">Interi</button>
+            </div>
+            <select id="roomTeleportSelect" title="Vai a una stanza">
+              <option value="">Vai a…</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- Smartphone Touch Controls for POV / Drone -->
+      <div id="povTouchControls" aria-hidden="true">
+        <div id="touchJoystick" role="application" aria-label="Joystick movimento">
+          <div class="joy-ring"></div>
+          <span class="joy-tick joy-n">▲</span>
+          <span class="joy-tick joy-s">▼</span>
+          <span class="joy-tick joy-w">◀</span>
+          <span class="joy-tick joy-e">▶</span>
+          <div id="touchJoyKnob"></div>
+        </div>
+        <button id="btnTouchJump" type="button" title="Salta">
+          <span class="jump-ico">↑</span>
+          <span class="jump-lbl">Salta</span>
+        </button>
+        <div id="droneTouchBtns">
+          <button id="btnDroneUp" type="button" title="Sali">▲</button>
+          <button id="btnDroneDown" type="button" title="Scendi">▼</button>
+        </div>
+      </div>
+
+      <!-- Bottom-Left Minimal Action Dock (3 buttons) -->
+      <div id="hudBottomLeft">
+        <button class="hud-dock-btn" id="btnToggle2D">Pianta 2D <span class="kbd">M</span></button>
+        <button class="hud-dock-btn" id="btnToggleCatalog">Pannello <span class="kbd">C</span></button>
+        <button class="hud-dock-btn" id="btnHelp" title="Comandi">?</button>
+      </div>
+
+      <div id="hudBottomRightHint" style="display:none;"></div>
+      <div id="hudDisclaimer">Simulazione indicativa non contrattuale, verificare le misure in loco.</div>
+
+      <!-- Floating Lights Dialog (Bottom-Right) -->
+      <div class="float-card" id="lightsPanel">
+        <div class="lights-head">
+          <div>
+            <h3>Luci della casa</h3>
+            <p>Scegli lo scenario e regola l'illuminazione stanza per stanza.</p>
+          </div>
+          <button class="circle-close" id="btnCloseLights" title="Chiudi">×</button>
+        </div>
+        <div>
+          <span class="lights-label">Scenario</span>
+          <div class="scenario-seg" id="scenarioSeg">
+            <button data-scen="giorno" class="active">Giorno</button>
+            <button data-scen="calda">Calda</button>
+            <button data-scen="sera">Sera</button>
+          </div>
+        </div>
+        <div class="lights-row">
+          <label for="lightRoomSelect">Ambiente</label>
+          <select id="lightRoomSelect">
+            <option value="all">Tutta la casa</option>
+          </select>
+        </div>
+        <div class="lights-row">
+          <label for="lightFixtureSelect">Lampada</label>
+          <select id="lightFixtureSelect"></select>
+        </div>
+        <div>
+          <div class="lights-slider-row" style="margin-bottom:6px;">
+            <label class="lights-chk">
+              <input type="checkbox" id="lightEnabledChk" checked>
+              <span>Luci accese</span>
+            </label>
+            <span id="lightPctLabel">14%</span>
+          </div>
+          <input type="range" class="accent-range" id="lightIntensitySlider" min="0" max="100" value="14">
+        </div>
+        <button class="link-reset" id="btnResetLights">Ripristina tutte le luci</button>
+      </div>
+
+      <!-- Floating Selected Item Inspector Card -->
+      <div class="float-card" id="itemCard">
+        <div class="card-hdr-dark">
+          <span class="card-hdr-title" id="itemCardTitle">Mobile</span>
+          <div style="display:flex; align-items:center; gap:6px;">
+            <span id="itemCardBadge"></span>
+            <button class="circle-close" id="btnCloseItemCard">×</button>
+          </div>
+        </div>
+        <div class="card-scroll" id="itemCardBody"></div>
+      </div>
+
+      <div class="fallback-3d" id="fallback3d">
+        <div>
+          <h3>Motore 3D non disponibile offline</h3>
+          <p>Impossibile caricare Three.js dai CDN. Puoi comunque usare la Pianta 2D completa.</p>
+          <button class="btn primary" id="btnFallbackOpen2D">Apri Pianta 2D</button>
+        </div>
+      </div>
+
+      <div class="fallback-3d" id="dataErrorOverlay">
+        <div class="data-error-box">
+          <h3>Carica il file dell'immobile (casa.json)</h3>
+          <p id="dataErrorMsg">Se hai aperto il file direttamente dal computer senza server locale, seleziona qui sotto il file <code>casa.json</code> da visualizzare.</p>
+          <label class="btn primary" style="cursor:pointer;">
+            Seleziona casa.json
+            <input type="file" id="loadCasaJsonInput" accept=".json,application/json" style="display:none;">
+          </label>
+        </div>
+      </div>
+    </div>
+
+    <!-- Collapsible Right Drawer: Mobili, + Aggiungi, Scenari & Note -->
+    <aside id="catalogueDock">
+      <div class="dock-header">
+        <div class="dock-tabs">
+          <button id="tabItems" class="active">Mobili</button>
+          <button id="tabCatalog">+ Aggiungi</button>
+          <button id="tabScenarios">Scenari</button>
+        </div>
+        <button class="circle-close" id="btnCloseCatalog" title="Chiudi Pannello (C)">×</button>
+      </div>
+      <div class="dock-body" id="dockBody"></div>
+    </aside>
+  </div>
+</div>
+
+<!-- Help / Controls Dialog -->
+<div class="modal-backdrop" id="helpDialog">
+  <div class="modal-card">
+    <div class="card-hdr-dark">
+      <span class="card-hdr-title">Comandi rapidi</span>
+      <button class="circle-close" id="btnCloseHelp">×</button>
+    </div>
+    <div class="modal-body" style="line-height:1.65; font-size:12.5px;">
+      <div class="note-card">
+        <h4>Vista POV (Prima Persona)</h4>
+        <div>• <b>Desktop</b>: click sulla scena per guardarti intorno col mouse (<span class="kbd">Esc</span> per sbloccare), <span class="kbd">W</span><span class="kbd">A</span><span class="kbd">S</span><span class="kbd">D</span> cammina, <span class="kbd">Shift</span> corri, <span class="kbd">Spazio</span> salta (doppio tap = doppio salto).</div>
+        <div>• <b>Smartphone</b>: usa il joystick a sinistra per camminare, trascina lo schermo per guardarti intorno, tocca <b>Salta</b> a destra e tocca un mobile per aprirne misure e dettagli.</div>
+      </div>
+      <div class="note-card">
+        <h4>Vista Plastico &amp; Drone</h4>
+        <div>• <b>Plastico (Desktop)</b>: sinistro = ruota · destro = sposta · rotella = zoom · muri <b>Smart / Bassi / Interi</b>.</div>
+        <div>• <b>Plastico (Touch)</b>: 1 dito = ruota · 2 dita = pinch zoom &amp; sposta · tap = seleziona mobile.</div>
+        <div>• <b>Drone</b>: volo libero (<span class="kbd">W</span><span class="kbd">A</span><span class="kbd">S</span><span class="kbd">D</span> + <span class="kbd">Spazio</span>/<span class="kbd">E</span> sali, <span class="kbd">Q</span> scendi, o joystick + ▲/▼ su touch).</div>
+      </div>
+      <div class="note-card" style="margin-bottom:0;">
+        <h4>Pianta 2D &amp; Scorciatoie</h4>
+        <div>• <b>Touch 2D</b>: trascina un mobile con 1 dito per spostarlo, 2 dita per zoom (pinch) e sposta pianta, barra inferiore rapida per ruotare di 90°.</div>
+        <div>• <b>Tastiera</b>: <span class="kbd">M</span> Pianta 2D · <span class="kbd">C</span> Pannello · <span class="kbd">L</span> Luci · <span class="kbd">R</span> Ruota/Reset · <span class="kbd">Ctrl+Z</span>/<span class="kbd">Y</span> Annulla/Ripeti.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Save Scenario Modal -->
+<div class="modal-backdrop" id="saveModal">
+  <div class="modal-card" style="width:340px;">
+    <div class="card-hdr-dark">
+      <span class="card-hdr-title">Salva copia configurazione</span>
+      <button class="circle-close" id="btnCancelSaveTop">×</button>
+    </div>
+    <div class="modal-body">
+      <div class="field">
+        <label>Nome scenario</label>
+        <input type="text" id="saveNameInput" placeholder="Es. Mia Proposta 1">
+      </div>
+      <div style="display:flex; gap:8px; justify-content:flex-end; margin-top:12px;">
+        <button class="btn" id="btnCancelSave">Annulla</button>
+        <button class="btn primary" id="btnConfirmSave">Salva</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Demo Contact Info Modal (when no WhatsApp number is configured) -->
+<div class="modal-backdrop" id="contactModal">
+  <div class="modal-card" style="width:360px;">
+    <div class="card-hdr-dark">
+      <span class="card-hdr-title" id="contactModalTitle">Contatto Agenzia</span>
+      <button class="circle-close" id="btnCloseContactModal">×</button>
+    </div>
+    <div class="modal-body" style="line-height:1.55; font-size:12.5px;">
+      <p style="margin-top:0;">Questa è la <b>demo pubblica anonimizzata</b>.</p>
+      <p style="margin-bottom:12px;">Negli immobili consegnati alle agenzie immobiliari, questo pulsante apre direttamente la chat <b>WhatsApp</b> dell'agente referente con il riferimento dell'annuncio precompilato.</p>
+      <div style="display:flex; justify-content:flex-end;">
+        <button class="btn primary" id="btnOkContactModal">Ho capito</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="./engine.js"></script>
+</body>
+</html>
