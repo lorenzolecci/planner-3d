@@ -1848,6 +1848,24 @@
       return mats;
     };
 
+    const deskRooms = new Set(state.items.filter(i => !i.hidden && i.type === 'desk_lamp' && i.room).map(i => i.room));
+    for (const rId of deskRooms) {
+      const hasFixture = LIGHT_FIXTURES.some(f => f.dynamicType === 'desk_lamp' && f.room === rId);
+      if (!hasFixture) {
+        const pt = new THREE.PointLight('#ffe5b4', 0.9, 340, 1.25);
+        lightsGroup3d.add(pt);
+        LIGHT_FIXTURES.push({
+          id: 'lamp_scrivania_' + rId,
+          room: rId,
+          name: 'Lampada Scrivania',
+          light: pt,
+          bulbMats: [],
+          baseIntensity: 0.9,
+          dynamicType: 'desk_lamp'
+        });
+      }
+    }
+
     for (const f of LIGHT_FIXTURES) {
       if (!f.dynamicType) continue;
       if (f.dynamicType === 'lamp_floor') {
@@ -1866,20 +1884,20 @@
         if (deskLamps.length) {
           const getLampPos = (it) => {
             const rad = -(it.rotDeg || 0) * Math.PI / 180;
-            const fwd = Math.max(4, (it.d || 32) * 0.22);
+            const fwd = Math.max(8, (it.d || 28) * 0.34);
             return {
               x: it.cx + Math.sin(rad) * fwd,
-              y: (it.elev || 75) + (it.h || 52) - 10,
+              y: (it.elev || 75) + (it.h || 50) - 12,
               z: it.cz + Math.cos(rad) * fwd
             };
           };
           const p0 = getLampPos(deskLamps[0]);
-          f.light.distance = 260;
-          f.light.decay = 1.45;
+          f.light.distance = 340;
+          f.light.decay = 1.25;
           f.light.position.set(p0.x, p0.y, p0.z);
           for (let idx = 1; idx < deskLamps.length; idx++) {
             const pi = getLampPos(deskLamps[idx]);
-            const pt = new THREE.PointLight(f.light.color, f.baseIntensity, 260, 1.45);
+            const pt = new THREE.PointLight(f.light.color, f.baseIntensity, 340, 1.25);
             pt.position.set(pi.x, pi.y, pi.z);
             lightsGroup3d.add(pt);
             f.extraLights.push(pt);
@@ -1918,6 +1936,7 @@
       }
     }
     applyLightingScenario();
+    populateLightFixtureDropdown();
   }
 
   function getFixtureState(fixtureId) {
@@ -1953,13 +1972,19 @@
       const isAvail = f.available === undefined ? true : f.available;
       const mult = (fs.enabled && isAvail) ? fs.intensity : 0;
       const compressedMult = mult > 0 ? (mult / (1 + mult * knee)) : 0;
-      const dynBoost = (f.dynamicType === 'nightstand' || f.dynamicType === 'table_lamp' || f.dynamicType === 'desk_lamp') ? 1.35 : 1.0;
+      const dynBoost = f.dynamicType === 'desk_lamp'
+        ? 1.45
+        : ((f.dynamicType === 'nightstand' || f.dynamicType === 'table_lamp') ? 1.35 : 1.0);
       const lightList = Array.isArray(f.lights) ? f.lights : [f.light];
       for (const lObj of lightList) {
         lObj.intensity = f.baseIntensity * compressedMult * lampScale * dynBoost;
       }
       for (const bm of f.bulbMats) {
-        bm.emissiveIntensity = mult > 0 ? 0.25 + compressedMult * 0.95 : 0.0;
+        if (bm.userData && bm.userData.isGlowCone) {
+          bm.opacity = mult > 0 ? (0.08 + compressedMult * 0.34) : 0.0;
+        } else {
+          bm.emissiveIntensity = mult > 0 ? 0.28 + compressedMult * 1.1 : 0.0;
+        }
       }
     }
     syncLightsPanelControls();
@@ -2418,7 +2443,7 @@
       const baseZ = -d / 2 + baseR + 0.4;
       const elbowZ = -d / 2 + 3.8;
       const elbowY = h * 0.54;
-      const topZ = d / 2 - 10.5;
+      const topZ = d / 2 - 11.2;
       const topY = h * 0.86;
 
       // Base tonda ampia pesata + collare centrale e perno (entro -d/2)
@@ -2463,8 +2488,8 @@
 
       // Testa lampada snodata a campana (entro +d/2)
       const headGroup = new THREE.Group();
-      headGroup.position.set(0, headPivot.y - 2.0, headPivot.z + 3.0);
-      headGroup.rotation.x = 0.24;
+      headGroup.position.set(0, headPivot.y - 1.0, headPivot.z + 3.0);
+      headGroup.rotation.x = -0.52;
 
       const neckBracket = new THREE.Mesh(new THREE.BoxGeometry(2.2, 1.4, 3.6), jointMat);
       neckBracket.position.set(0, 2.2, -2.2);
@@ -2505,15 +2530,17 @@
       }
 
       // Lampadina / diffusore caldo interno
-      const bulbMat = new THREE.MeshStandardMaterial({ color: '#fffbeb', emissive: '#fde68a', emissiveIntensity: 0.35, roughness: 0.2 });
+      const bulbMat = new THREE.MeshStandardMaterial({ color: '#fffbeb', emissive: '#fcd34d', emissiveIntensity: 0.45, roughness: 0.18 });
       bulbMat.userData = { dynamicLight: 'desk_lamp', room: it.room };
       const bulb = new THREE.Mesh(new THREE.SphereGeometry(2.3, 14, 10), bulbMat);
-      bulb.position.set(0, -1.8, 0);
+      bulb.position.set(0, -2.5, 0);
+      const innerGlowMat = new THREE.MeshBasicMaterial({ color: '#fde68a', transparent: true, opacity: 0.24, side: THREE.DoubleSide, depthWrite: false });
+      innerGlowMat.userData = { dynamicLight: 'desk_lamp', room: it.room, isGlowCone: true };
       const innerGlow = new THREE.Mesh(
         new THREE.ConeGeometry(6.8, 5.8, 20, 1, true),
-        new THREE.MeshBasicMaterial({ color: '#fffbeb', transparent: true, opacity: 0.22, side: THREE.DoubleSide })
+        innerGlowMat
       );
-      innerGlow.position.set(0, -2.8, 0);
+      innerGlow.position.set(0, -2.9, 0);
       headGroup.add(bulb, innerGlow);
       g.add(headGroup);
 

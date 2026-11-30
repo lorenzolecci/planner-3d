@@ -850,10 +850,10 @@
         "name": "Lampada Scrivania",
         "kind": "dynamic",
         "dynamicType": "desk_lamp",
-        "color": "#fff1d6",
-        "baseInt": 0.55,
-        "distance": 260,
-        "decay": 1.5
+        "color": "#ffe5b4",
+        "baseInt": 0.9,
+        "distance": 340,
+        "decay": 1.25
       }
     ]
   },
