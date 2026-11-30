@@ -101,7 +101,7 @@
             </div>
             <div class="preset-toggle" role="group" aria-label="Confronta layout nella preview">
               <button type="button" id="btnPrevAttuale" class="active" aria-pressed="true">Stato Attuale</button>
-              <button type="button" id="btnPrevProposta" aria-pressed="false">Proposta A</button>
+              <button type="button" id="btnPrevProposta" aria-pressed="false">Proposta</button>
             </div>
           </div>
 
@@ -488,7 +488,7 @@
               <span class="transform-label transform-label-accent">2. Risultato consegnato</span>
               <div class="result-tabs" role="group" aria-label="Cambia vista del risultato 3D">
                 <button type="button" class="active" data-res-tab="plastico" aria-pressed="true">Plastico 3D</button>
-                <button type="button" data-res-tab="proposta" aria-pressed="false">Proposta A</button>
+                <button type="button" data-res-tab="proposta" aria-pressed="false">Proposta</button>
                 <button type="button" data-res-tab="attuale" aria-pressed="false">Stato Attuale</button>
               </div>
             </div>
@@ -937,9 +937,9 @@
         layerAttuale.style.display = isProp ? "none" : "inline";
         layerProposta.style.display = isProp ? "inline" : "none";
         if (layerPropostaRugs) layerPropostaRugs.style.display = isProp ? "inline" : "none";
-        presetBadge.textContent = isProp ? "Proposta A · Studio Pro" : "Layout attuale";
+        presetBadge.textContent = isProp ? "Proposta" : "Layout attuale";
         presetNote.innerHTML = isProp
-          ? "<strong>Proposta A:</strong> divano frontale alla TV con passaggi comodi e zona studio/ospiti completa."
+          ? "<strong>Proposta:</strong> divano frontale alla TV con passaggi comodi e zona studio/ospiti completa."
           : "<strong>Stato Attuale:</strong> gli spazi reali così come sono nelle foto, ricostruiti in scala reale.";
       }
 
@@ -948,7 +948,7 @@
         btnProposta.addEventListener("click", function () { setHeroPreset("proposta"); });
       }
 
-      // Switcher "Risultato consegnato" (Stato Attuale / Proposta A / Plastico 3D)
+      // Switcher "Risultato consegnato" (Stato Attuale / Proposta / Plastico 3D)
       const RESULT_VIEWS = {
         attuale: {
           img: "./assets/result-attuale.jpg",
@@ -958,8 +958,8 @@
         },
         proposta: {
           img: "./assets/result-proposta-a.jpg",
-          alt: "Screenshot reale del viewer 3D con la Proposta A di arredo",
-          caption: "<strong>Proposta A (vista interna):</strong> stessa stanza, divano ruotato di fronte alla TV con tavolino, lampada da terra e colonna dispensa — zero lavori su prese e impianti.",
+          alt: "Screenshot reale del viewer 3D con la Proposta di arredo",
+          caption: "<strong>Proposta (vista interna):</strong> stessa stanza, divano ruotato di fronte alla TV con tavolino, lampada da terra e colonna dispensa — zero lavori su prese e impianti.",
           query: "?preset=proposta_a&vista=pov"
         },
         plastico: {
