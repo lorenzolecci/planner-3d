@@ -37,11 +37,12 @@
         <div class="hint-2d" id="hint2d">Trascina mobili · R = Ruota 90° · Rotella = Zoom · Destro/Shift = Sposta</div>
         <div class="bar-2d-selected" id="bar2dSelected">
           <span class="bar-2d-name" id="bar2dSelName">Mobile</span>
+          <span class="bar-2d-alert" id="bar2dSelAlert"></span>
           <div class="bar-2d-actions">
             <button class="btn btn-sm" id="btn2dRotL" title="Ruota -90°">↺</button>
             <button class="btn btn-sm" id="btn2dRotR" title="Ruota +90°">↻</button>
             <button class="btn btn-sm" id="btn2dLock" title="Blocca / Sblocca">🔒</button>
-            <button class="btn btn-sm primary" id="btn2dDetails" title="Dettagli">Dettagli</button>
+            <button class="btn btn-sm primary" id="btn2dDetails" title="Mostra o nascondi dettagli">Dettagli</button>
             <button class="circle-close" id="btn2dCloseSel" title="Deseleziona">×</button>
           </div>
         </div>
@@ -179,7 +180,7 @@
           <span class="card-hdr-title" id="itemCardTitle">Mobile</span>
           <div style="display:flex; align-items:center; gap:6px;">
             <span id="itemCardBadge"></span>
-            <button class="circle-close" id="btnCloseItemCard">×</button>
+            <button class="circle-close" id="btnCloseItemCard" title="Nascondi scheda" aria-label="Chiudi scheda mobile">×</button>
           </div>
         </div>
         <div class="card-scroll" id="itemCardBody"></div>

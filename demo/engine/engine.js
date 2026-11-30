@@ -64,6 +64,7 @@
   let state = {
     open2D: false,
     openCatalog: false,
+    itemCardOpen: false,
     dockTab: 'items',
     catalogRoom: 'soggiorno',
     wallMode: 'smart',
@@ -87,14 +88,19 @@
   let touchUsed = false;
 
   function isTouchDevice() {
-    return touchUsed ||
-      (window.matchMedia && window.matchMedia('(pointer: coarse)').matches) ||
-      ('ontouchstart' in window) ||
-      (navigator.maxTouchPoints > 0) ||
-      window.innerWidth <= 900;
+    if (touchUsed) return true;
+    const coarse = window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
+    if (coarse) return true;
+    return window.innerWidth <= 768 && (('ontouchstart' in window) || navigator.maxTouchPoints > 0);
   }
 
   function deepCopy(obj) { return JSON.parse(JSON.stringify(obj)); }
+
+  function escHtml(s) {
+    return String(s ?? '').replace(/[&<>"']/g, ch => ({
+      '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+    }[ch]));
+  }
 
   function computeBounds() {
     let minX = Infinity, maxX = -Infinity, minZ = Infinity, maxZ = -Infinity;
@@ -219,19 +225,21 @@
   // =========================================================================
   // 2. STORAGE & UNDO/REDO
   // =========================================================================
-  function loadStorage() {
+  function loadStorage(preferPresetArg = false) {
     try {
       const raw = localStorage.getItem(LS_KEY);
       if (raw) {
         const parsed = JSON.parse(raw);
         if (parsed.savedScenarios) state.savedScenarios = parsed.savedScenarios;
         if (parsed.ceilingH) state.ceilingH = parsed.ceilingH;
-        if (parsed.activePresetId && (PRESETS[parsed.activePresetId] || state.savedScenarios[parsed.activePresetId])) {
-          state.activePresetId = parsed.activePresetId;
-        }
-        if (Array.isArray(parsed.items) && parsed.items.length) {
-          state.items = parsed.items;
-          return;
+        if (!preferPresetArg) {
+          if (parsed.activePresetId && (PRESETS[parsed.activePresetId] || state.savedScenarios[parsed.activePresetId])) {
+            state.activePresetId = parsed.activePresetId;
+          }
+          if (Array.isArray(parsed.items) && parsed.items.length) {
+            state.items = parsed.items;
+            return;
+          }
         }
       }
     } catch (e) {}
@@ -447,16 +455,46 @@
   let drag2d = null;
   let hoverItemId = null;
 
+  function hexLuminance(hex) {
+    const m = /^#?([0-9a-f]{6})$/i.exec(String(hex || '').trim());
+    if (!m) return 0.7;
+    const n = parseInt(m[1], 16);
+    const r = (n >> 16) & 255, g = (n >> 8) & 255, b = n & 255;
+    return (0.299 * r + 0.587 * g + 0.114 * b) / 255;
+  }
+
+  function fitLabelText(ctx, text, maxW) {
+    if (!text || maxW <= 6) return '';
+    if (ctx.measureText(text).width <= maxW) return text;
+    let lo = 0, hi = text.length;
+    while (lo < hi) {
+      const mid = (lo + hi + 1) >> 1;
+      if (ctx.measureText(text.slice(0, mid) + '…').width <= maxW) lo = mid;
+      else hi = mid - 1;
+    }
+    return lo >= 2 ? text.slice(0, lo) + '…' : '';
+  }
+
   function fit2D() {
     if (!state.open2D) return;
     const rect = canvas2d.parentElement.getBoundingClientRect();
     if (rect.width < 10 || rect.height < 10) return;
-    const pad = 30;
-    const sx = (rect.width - pad * 2) / Math.max(200, ARCH_BOUNDS.width);
-    const sz = (rect.height - pad * 2) / Math.max(200, ARCH_BOUNDS.depth);
+    let minX = ARCH_BOUNDS.minX, maxX = ARCH_BOUNDS.maxX;
+    let minZ = ARCH_BOUNDS.minZ, maxZ = ARCH_BOUNDS.maxZ;
+    if (Array.isArray(ARCH.archDims2D)) {
+      for (const ad of ARCH.archDims2D) {
+        minX = Math.min(minX, ad.x1 - 42, ad.x2 - 42);
+        maxX = Math.max(maxX, ad.x1 + 42, ad.x2 + 42);
+        minZ = Math.min(minZ, ad.z1 - 22, ad.z2 - 22);
+        maxZ = Math.max(maxZ, ad.z1 + 22, ad.z2 + 22);
+      }
+    }
+    const pad = 22;
+    const sx = (rect.width - pad * 2) / Math.max(200, maxX - minX);
+    const sz = (rect.height - pad * 2) / Math.max(200, maxZ - minZ);
     cam2d.scale = Math.max(0.2, Math.min(1.6, Math.min(sx, sz)));
-    cam2d.cx = ARCH_BOUNDS.cx;
-    cam2d.cz = ARCH_BOUNDS.cz;
+    cam2d.cx = (minX + maxX) / 2;
+    cam2d.cz = (minZ + maxZ) / 2;
     draw2D();
   }
 
@@ -567,11 +605,39 @@
     ctx2d.save();
     ctx2d.textAlign = 'center'; ctx2d.textBaseline = 'middle';
     for (const r of ROOMS) {
+      const maxRoomW = Math.max(40, r.w - 16);
+      const rcx = r.x + r.w / 2, rcz = r.z + r.d / 2;
+      const titleTxt = (r.short || r.name).toUpperCase();
+      let titleSize = 20;
+      ctx2d.font = `700 ${titleSize}px Montserrat, sans-serif`;
+      while (titleSize > 11 && ctx2d.measureText(titleTxt).width > maxRoomW) {
+        titleSize -= 1;
+        ctx2d.font = `700 ${titleSize}px Montserrat, sans-serif`;
+      }
       ctx2d.fillStyle = 'rgba(31, 36, 43, 0.22)';
-      ctx2d.font = '700 22px Montserrat, sans-serif';
-      ctx2d.fillText((r.short || r.name).toUpperCase(), r.x + r.w / 2, r.z + r.d / 2 - 12);
-      ctx2d.font = '600 14px Montserrat, sans-serif';
-      ctx2d.fillText(`${r.w}×${r.d} cm · ${r.mq || ''}`, r.x + r.w / 2, r.z + r.d / 2 + 12);
+      const fittedTitle = fitLabelText(ctx2d, titleTxt, maxRoomW);
+      if (r.w >= 130) {
+        ctx2d.fillText(fittedTitle, rcx, rcz - 10);
+        let subTxt = `${r.w}×${r.d} cm${r.mq ? ' · ' + r.mq : ''}`;
+        let subSize = 13;
+        ctx2d.font = `600 ${subSize}px Montserrat, sans-serif`;
+        while (subSize > 9 && ctx2d.measureText(subTxt).width > maxRoomW) {
+          subSize -= 1;
+          ctx2d.font = `600 ${subSize}px Montserrat, sans-serif`;
+        }
+        if (ctx2d.measureText(subTxt).width > maxRoomW && r.mq) {
+          subTxt = r.mq;
+        }
+        const fittedSub = fitLabelText(ctx2d, subTxt, maxRoomW);
+        if (fittedSub) ctx2d.fillText(fittedSub, rcx, rcz + 10);
+      } else {
+        ctx2d.fillText(fittedTitle, rcx, rcz - (r.mq ? 7 : 0));
+        if (r.mq) {
+          ctx2d.font = '600 10px Montserrat, sans-serif';
+          const fittedMq = fitLabelText(ctx2d, r.mq, maxRoomW);
+          if (fittedMq) ctx2d.fillText(fittedMq, rcx, rcz + 8);
+        }
+      }
     }
     ctx2d.restore();
 
@@ -639,7 +705,13 @@
     for (const c of issues.collisions) { collidedIds.add(c.a); collidedIds.add(c.b); }
     const warnIds = new Set(issues.doorWarnings.map(w => w.id));
     for (const it of visibleItems) {
-      drawItem2D(it, it.id === state.selectedId, it.id === hoverItemId, collidedIds.has(it.id), warnIds.has(it.id));
+      const centerCovered = it.layer === 'floor' && visibleItems.some(o =>
+        o.id !== it.id &&
+        (o.layer === 'top' || o.layer === 'wall') &&
+        (o.elev || 0) >= (it.elev || 0) &&
+        rectOverlap(getItemAABB(o), { minX: it.cx - 18, maxX: it.cx + 18, minZ: it.cz - 10, maxZ: it.cz + 10 }, 0)
+      );
+      drawItem2D(it, it.id === state.selectedId, it.id === hoverItemId, collidedIds.has(it.id), warnIds.has(it.id), centerCovered);
     }
 
     if (state.showDims && Array.isArray(ARCH.archDims2D)) {
@@ -664,6 +736,7 @@
       if (sel && !sel.hidden) {
         const clearances = computeClearances(sel);
         for (const r of clearances) {
+          if (r.dist < 8) continue;
           const col = r.dist < 45 ? '#dc2626' : (r.dist < 65 ? '#d97706' : '#16a34a');
           ctx2d.save();
           ctx2d.strokeStyle = col; ctx2d.lineWidth = 1.6 / cam2d.scale;
@@ -722,9 +795,40 @@
     }
 
     ctx2d.restore();
+
+    // Crisp screen-space tooltip for hovered or dragged item (zero overlap at normal zoom)
+    const tipId = (drag2d && drag2d.mode === 'item' && drag2d.id)
+      ? drag2d.id
+      : ((touch2d && touch2d.mode === 'item' && touch2d.id) ? touch2d.id : hoverItemId);
+    const tipItem = tipId ? state.items.find(i => i.id === tipId && !i.hidden) : null;
+    if (tipItem) {
+      const tipText = `${tipItem.name} · ${tipItem.w}×${tipItem.d} cm`;
+      ctx2d.save();
+      ctx2d.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx2d.font = '700 11px Montserrat, sans-serif';
+      const tw = ctx2d.measureText(tipText).width;
+      const pw = Math.min(rect.width - 16, tw + 16);
+      const ph = 24;
+      const sx = rect.width / 2 + (tipItem.cx - cam2d.cx) * cam2d.scale;
+      const sy = rect.height / 2 + (tipItem.cz - cam2d.cz) * cam2d.scale;
+      const aabb = getItemAABB(tipItem);
+      const topY = rect.height / 2 + (aabb.minZ - cam2d.cz) * cam2d.scale;
+      const px = Math.max(8, Math.min(rect.width - pw - 8, sx - pw / 2));
+      const py = Math.max(8, Math.min(rect.height - ph - 54, topY - ph - 8));
+      ctx2d.fillStyle = 'rgba(31, 36, 43, 0.92)';
+      ctx2d.beginPath();
+      if (ctx2d.roundRect) ctx2d.roundRect(px, py, pw, ph, 7);
+      else ctx2d.rect(px, py, pw, ph);
+      ctx2d.fill();
+      ctx2d.fillStyle = '#ffffff';
+      ctx2d.textAlign = 'center';
+      ctx2d.textBaseline = 'middle';
+      ctx2d.fillText(fitLabelText(ctx2d, tipText, pw - 12), px + pw / 2, py + ph / 2 + 0.5);
+      ctx2d.restore();
+    }
   }
 
-  function drawItem2D(it, isSel, isHover, isColl, isWarn) {
+  function drawItem2D(it, isSel, isHover, isColl, isWarn, centerCovered = false) {
     ctx2d.save();
     ctx2d.translate(it.cx, it.cz);
     ctx2d.rotate((it.rotDeg || 0) * Math.PI / 180);
@@ -857,12 +961,33 @@
       ctx2d.strokeRect(-hw - 3, -hd - 3, it.w + 6, it.d + 6);
     }
 
-    ctx2d.rotate(-(it.rotDeg || 0) * Math.PI / 180);
-    ctx2d.fillStyle = (it.color === '#282a2f' || it.color === '#26201d' || it.color === '#2b3038' || it.color === '#1c2026' || it.color === '#484d53') ? '#ffffff' : '#1f242b';
-    ctx2d.font = '600 10px Montserrat, sans-serif';
-    ctx2d.textAlign = 'center'; ctx2d.textBaseline = 'middle';
-    const shortName = it.name.length > 18 ? it.name.slice(0, 17) + '…' : it.name;
-    ctx2d.fillText(shortName, 0, 0);
+    const showItemLabel = (
+      !centerCovered &&
+      it.layer !== 'rug' &&
+      it.layer !== 'top' &&
+      it.layer !== 'wall' &&
+      ((Math.max(it.w, it.d) >= 58 && Math.min(it.w, it.d) >= 30) || cam2d.scale >= 1.55)
+    );
+    if (showItemLabel) {
+      const rotateAlongDepth = it.d > it.w * 1.15;
+      const availLen = (rotateAlongDepth ? it.d : it.w) - 10;
+      const shortSide = rotateAlongDepth ? it.w : it.d;
+      const fontSize = Math.round(Math.min(11, Math.max(7.5, shortSide * 0.28)) * 10) / 10;
+      if (availLen >= 22 && shortSide >= 18) {
+        let angDeg = (it.rotDeg || 0) + (rotateAlongDepth ? 90 : 0);
+        angDeg = ((angDeg % 360) + 360) % 360;
+        if (angDeg > 90 && angDeg <= 270) angDeg -= 180;
+        ctx2d.rotate((angDeg - (it.rotDeg || 0)) * Math.PI / 180);
+        ctx2d.font = `600 ${fontSize}px Montserrat, sans-serif`;
+        const fitted = fitLabelText(ctx2d, it.name, availLen);
+        if (fitted && fitted.replace('…', '').length >= 3) {
+          ctx2d.fillStyle = hexLuminance(it.color) < 0.48 ? '#ffffff' : '#1f242b';
+          ctx2d.textAlign = 'center';
+          ctx2d.textBaseline = 'middle';
+          ctx2d.fillText(fitted, 0, 0);
+        }
+      }
+    }
     ctx2d.restore();
   }
 
@@ -896,7 +1021,7 @@
 
     const hit = hitTest2D(w.x, w.z);
     if (hit) {
-      selectItem(hit.id, true);
+      selectItem(hit.id, state.itemCardOpen);
       if (!hit.fixed) {
         drag2d = { mode: 'item', id: hit.id, offsetX: w.x - hit.cx, offsetZ: w.z - hit.cz, moved: false };
       }
@@ -2068,22 +2193,22 @@
     g.add(plane);
   }
 
-  function addDiningChair3D(g, x, z, faceSign) {
+  function addDiningChair3D(g, x, z, faceSign, color = '#fafafa') {
     for (const lx of [-15, 15]) {
       for (const lz of [-14, 14]) {
         const leg = makeMetalCyl(1.3, 1.0, 44, 8, '#b4bcc6', 0.22, 0.80);
         leg.position.set(x + lx, 22, z + lz); g.add(leg);
       }
     }
-    const seat = makeRoundedBox(37, 4, 36, 4, '#fafafa', 0.42);
+    const seat = makeRoundedBox(37, 4, 36, 4, color || '#fafafa', 0.42);
     seat.position.set(x, 45.5, z);
-    const back = makeRoundedBox(37, 36, 4, 4, '#fafafa', 0.42);
+    const back = makeRoundedBox(37, 36, 4, 4, color || '#fafafa', 0.42);
     back.position.set(x, 64, z + faceSign * 16);
     g.add(seat, back);
   }
 
-  function addOfficeChair3D(g, x, z, faceSign = -1) {
-    const metal = '#374151', seatCol = '#1e2229';
+  function addOfficeChair3D(g, x, z, faceSign = -1, color = '#1e2229') {
+    const metal = '#374151', seatCol = color || '#1e2229';
     for (let i = 0; i < 5; i++) {
       const a = (i * Math.PI * 2) / 5;
       const arm = makeBox(4, 3, 24, metal, 0.35, 0.7);
@@ -2272,11 +2397,11 @@
 
     } else if (it.type === 'dining_chair') {
       addContactShadow(g, w, d);
-      addDiningChair3D(g, 0, 0, -1);
+      addDiningChair3D(g, 0, 0, -1, c);
 
     } else if (it.type === 'office_chair') {
       addContactShadow(g, w, d);
-      addOfficeChair3D(g, 0, 0, -1);
+      addOfficeChair3D(g, 0, 0, -1, c);
 
     } else if (it.type === 'desk_basic' || it.type === 'desk_gaming' || it.type === 'desk_double') {
       addContactShadow(g, w, d);
@@ -2303,20 +2428,6 @@
           }
         }
       }
-
-    } else if (it.type === 'desk_setup_single') {
-      const monW = Math.min(62, Math.max(44, w - 8));
-      const stand = makeBox(14, 12, 10, '#1f2937', 0.4); stand.position.set(0, 6, -d/2 + 9);
-      const mon1 = makeBox(monW, 34, 2.5, '#111827', 0.3); mon1.position.set(0, 26, -d/2 + 10);
-      const scr1 = new THREE.Mesh(
-        new THREE.BoxGeometry(monW - 4, 30, 0.8),
-        new THREE.MeshStandardMaterial({ map: screenTexGaming3d, emissive: '#1e3a8a', emissiveIntensity: 0.16, roughness: 0.25 })
-      );
-      scr1.position.set(0, 26, -d/2 + 11.5);
-      const pad = makeBox(Math.min(66, w - 4), 0.6, 26, '#1e293b', 0.9); pad.position.set(0, 0.3, d/2 - 14);
-      const kb = makeBox(36, 1.5, 13, '#0f172a', 0.5); kb.position.set(-7, 1.2, d/2 - 14);
-      const mouse = makeRoundedBox(6, 2.5, 10, 2, '#334155', 0.4); mouse.position.set(20, 1.5, d/2 - 13);
-      g.add(stand, mon1, scr1, pad, kb, mouse);
 
     } else if (it.type === 'desk_setup_single') {
       const monW = Math.min(62, Math.max(44, w - 8));
@@ -2980,7 +3091,11 @@
 
   function updateSelection3D() {
     if (!threeReady) return;
-    if (outlineBox3d) { scene3d.remove(outlineBox3d); outlineBox3d = null; }
+    if (outlineBox3d) {
+      scene3d.remove(outlineBox3d);
+      disposeObject3D(outlineBox3d);
+      outlineBox3d = null;
+    }
     if (!state.selectedId) return;
     const mesh = itemMeshes3d.get(state.selectedId);
     if (!mesh) return;
@@ -3150,7 +3265,10 @@
     const droneBtns = document.getElementById('droneTouchBtns');
     if (!touchOverlay) return;
 
-    const showTouch = isTouchDevice() && (cam3d.viewMode === 'pov' || cam3d.viewMode === 'drone') && !state.open2D;
+    const cardEl = document.getElementById('itemCard');
+    const lightsEl = document.getElementById('lightsPanel');
+    const mobilePanelOpen = window.innerWidth <= 768 && ((cardEl && cardEl.classList.contains('show')) || (lightsEl && lightsEl.classList.contains('show')));
+    const showTouch = isTouchDevice() && (cam3d.viewMode === 'pov' || cam3d.viewMode === 'drone') && !state.open2D && !mobilePanelOpen;
     touchOverlay.classList.toggle('show', showTouch);
     if (showTouch) {
       jumpBtn.style.display = cam3d.viewMode === 'pov' ? 'flex' : 'none';
@@ -3558,11 +3676,11 @@
     if (hit && hit.kind === 'door') {
       const dd = DOORS.find(x => x.id === hit.id);
       cross.classList.add('hovering');
-      prompt.innerHTML = `<span class="aim-hl">${((dd && dd.label) || 'Porta').toUpperCase()}</span> · Click per aprire/chiudere`;
+      prompt.innerHTML = `<span class="aim-hl">${escHtml(((dd && dd.label) || 'Porta').toUpperCase())}</span> · Click per aprire/chiudere`;
     } else if (hitId) {
       const it = state.items.find(i => i.id === hitId);
       cross.classList.add('hovering');
-      if (it) prompt.innerHTML = `<span class="aim-hl">${it.name.toUpperCase()}</span> · ${it.w}×${it.d}×${it.h} cm · Click per dettagli`;
+      if (it) prompt.innerHTML = `<span class="aim-hl">${escHtml(it.name.toUpperCase())}</span> · ${it.w}×${it.d}×${it.h} cm · Click per dettagli`;
     } else {
       cross.classList.remove('hovering');
       prompt.textContent = locked
@@ -3611,7 +3729,8 @@
         const k = 1 - Math.exp(-10 * dt);
         cam3d.povPos.x += (cam3d.telePos.x - cam3d.povPos.x) * k;
         cam3d.povPos.z += (cam3d.telePos.z - cam3d.povPos.z) * k;
-        cam3d.povYaw += (cam3d.teleYaw - cam3d.povYaw) * k;
+        const dYaw = Math.atan2(Math.sin(cam3d.teleYaw - cam3d.povYaw), Math.cos(cam3d.teleYaw - cam3d.povYaw));
+        cam3d.povYaw += dYaw * k;
         cam3d.povPitch += (cam3d.telePitch - cam3d.povPitch) * k;
         if (Math.hypot(cam3d.telePos.x - cam3d.povPos.x, cam3d.telePos.z - cam3d.povPos.z) < 0.8) {
           cam3d.teleporting = false;
@@ -3814,23 +3933,61 @@
 
   function sync2DSelectedBar() {
     const bar = document.getElementById('bar2dSelected');
+    const hint = document.getElementById('hint2d');
     if (!bar) return;
     const it = state.open2D ? state.items.find(i => i.id === state.selectedId) : null;
     if (!it) {
       bar.classList.remove('show');
+      if (hint) hint.style.display = '';
       return;
     }
     bar.classList.add('show');
+    if (hint) hint.style.display = 'none';
     document.getElementById('bar2dSelName').textContent = `${it.name} (${it.w}×${it.d} cm)`;
+    const alertEl = document.getElementById('bar2dSelAlert');
+    if (alertEl) {
+      const hasColl = issues.collisions.some(c => c.a === it.id || c.b === it.id);
+      const hasWarn = issues.doorWarnings.some(w => w.id === it.id);
+      let aHtml = '';
+      if (hasColl) aHtml += '<span class="status-pill status-danger">⚠ Coll.</span>';
+      if (hasWarn) aHtml += '<span class="status-pill status-warn">⚠ Porta</span>';
+      alertEl.innerHTML = aHtml;
+    }
     document.getElementById('btn2dRotL').disabled = !!it.fixed;
     document.getElementById('btn2dRotR').disabled = !!it.fixed;
     document.getElementById('btn2dLock').textContent = it.fixed ? '🔓' : '🔒';
+    const detBtn = document.getElementById('btn2dDetails');
+    if (detBtn) {
+      const isOpen = !!state.itemCardOpen;
+      detBtn.textContent = isOpen ? 'Nascondi' : 'Dettagli';
+      detBtn.classList.toggle('active', isOpen);
+      detBtn.classList.toggle('primary', !isOpen);
+    }
+  }
+
+  function syncWorkspacePanelsClass() {
+    const ws = document.getElementById('workspace');
+    if (ws) ws.classList.toggle('both-open', !!(state.open2D && state.openCatalog));
+  }
+
+  function setItemCardOpen(open) {
+    state.itemCardOpen = Boolean(open && state.selectedId);
+    if (state.itemCardOpen && document.getElementById('pane3d').clientWidth < 740) {
+      toggleLightsPanel(false);
+    }
+    renderItemCard();
+    updateTouchControlsVisibility();
   }
 
   function toggle2DPane(force) {
     state.open2D = typeof force === 'boolean' ? force : !state.open2D;
     document.getElementById('pane2d').classList.toggle('open', state.open2D);
     document.getElementById('btnToggle2D').classList.toggle('active', state.open2D);
+    if (state.open2D) {
+      state.itemCardOpen = false;
+      document.getElementById('itemCard').classList.remove('show');
+    }
+    syncWorkspacePanelsClass();
     sync2DSelectedBar();
     updateTouchControlsVisibility();
     setTimeout(() => { syncHudLayout(); fit2D(); }, 30);
@@ -3841,6 +3998,7 @@
     state.openCatalog = typeof force === 'boolean' ? force : !state.openCatalog;
     document.getElementById('catalogueDock').classList.toggle('open', state.openCatalog);
     document.getElementById('btnToggleCatalog').classList.toggle('active', state.openCatalog);
+    syncWorkspacePanelsClass();
     if (state.openCatalog) renderDock();
     setTimeout(syncHudLayout, 30);
   }
@@ -3849,7 +4007,9 @@
     const p = document.getElementById('lightsPanel');
     const show = typeof force === 'boolean' ? force : !p.classList.contains('show');
     if (show && document.getElementById('pane3d').clientWidth < 740) {
+      state.itemCardOpen = false;
       document.getElementById('itemCard').classList.remove('show');
+      sync2DSelectedBar();
     }
     p.classList.toggle('show', show);
     document.getElementById('btnOpenLights').classList.toggle('active', show);
@@ -3859,10 +4019,14 @@
   function renderItemCard() {
     const card = document.getElementById('itemCard');
     const it = state.items.find(i => i.id === state.selectedId);
-    if (!it) {
+    if (!it || !state.itemCardOpen) {
       card.classList.remove('show');
       sync2DSelectedBar();
       return;
+    }
+    if (document.getElementById('pane3d').clientWidth < 740) {
+      document.getElementById('lightsPanel').classList.remove('show');
+      document.getElementById('btnOpenLights').classList.remove('active');
     }
     card.classList.add('show');
 
@@ -3873,8 +4037,8 @@
     const myColls = issues.collisions.filter(c => c.a === it.id || c.b === it.id);
     const myWarns = issues.doorWarnings.filter(w => w.id === it.id);
     let alertHtml = '';
-    if (myColls.length) alertHtml += `<div class="alert-box alert-danger">${myColls.map(c => c.msg).join('<br>')}</div>`;
-    if (myWarns.length) alertHtml += `<div class="alert-box alert-warn">${myWarns.map(w => w.msg).join('<br>')}</div>`;
+    if (myColls.length) alertHtml += `<div class="alert-box alert-danger">${myColls.map(c => escHtml(c.msg)).join('<br>')}</div>`;
+    if (myWarns.length) alertHtml += `<div class="alert-box alert-warn">${myWarns.map(w => escHtml(w.msg)).join('<br>')}</div>`;
     if (!myColls.length && !myWarns.length) {
       const clr = computeClearances(it);
       const minC = clr.length ? Math.min(...clr.map(c => c.dist)) : null;
@@ -3882,7 +4046,7 @@
     }
 
     const dis = it.fixed ? 'disabled' : '';
-    const colorBtns = PALETTE.map(col => `<button class="cdot ${it.color === col ? 'active' : ''}" data-col="${col}" style="background:${col}"></button>`).join('');
+    const colorBtns = PALETTE.map(col => `<button class="cdot ${it.color === col ? 'active' : ''}" data-col="${escHtml(col)}" style="background:${escHtml(col)}"></button>`).join('');
 
     const body = document.getElementById('itemCardBody');
     body.innerHTML = `
@@ -3907,7 +4071,7 @@
       </div>
       <details class="dims-details">
         <summary>Misure &amp; Coordinate (${it.w}×${it.d}×${it.h} cm)</summary>
-        <div class="field"><label>Nome</label><input type="text" id="inName" value="${it.name}"></div>
+        <div class="field"><label>Nome</label><input type="text" id="inName" value="${escHtml(it.name)}"></div>
         <div class="form-grid">
           <div class="field"><label>Largh. L (cm)</label><input type="number" id="inW" value="${it.w}" min="4" max="450"></div>
           <div class="field"><label>Prof. P (cm)</label><input type="number" id="inD" value="${it.d}" min="2" max="350"></div>
@@ -3934,7 +4098,7 @@
 
     document.getElementById('btnRotL').addEventListener('click', () => rotateSelected(-90));
     document.getElementById('btnRotR').addEventListener('click', () => rotateSelected(90));
-    document.getElementById('btnEditIn2D').addEventListener('click', () => { toggle2DPane(true); cam2d.cx = it.cx; cam2d.cz = it.cz; draw2D(); });
+    document.getElementById('btnEditIn2D').addEventListener('click', () => { setItemCardOpen(false); toggle2DPane(true); cam2d.cx = it.cx; cam2d.cz = it.cz; draw2D(); });
     body.querySelectorAll('.cdot').forEach(b => b.addEventListener('click', () => { pushUndo(); it.color = b.dataset.col; refreshAll(); }));
     document.getElementById('btnLock').addEventListener('click', () => { pushUndo(); it.fixed = !it.fixed; renderItemCard(); saveStorage(); });
     document.getElementById('btnHide').addEventListener('click', () => { pushUndo(); it.hidden = !it.hidden; refreshAll(); });
@@ -3946,7 +4110,7 @@
     });
     const delBtn = document.getElementById('btnDel');
     if (delBtn) delBtn.addEventListener('click', () => {
-      pushUndo(); state.items = state.items.filter(x => x.id !== it.id); state.selectedId = null; refreshAll();
+      pushUndo(); state.items = state.items.filter(x => x.id !== it.id); state.selectedId = null; state.itemCardOpen = false; refreshAll();
     });
 
     sync2DSelectedBar();
@@ -3970,15 +4134,15 @@
         const list = state.items.filter(i => i.room === r.id);
         if (!list.length) continue;
         const grp = document.createElement('div'); grp.className = 'room-group';
-        grp.innerHTML = `<div class="room-group-hdr"><span>${r.short || r.name}</span><span>${list.filter(i => !i.hidden).length} visibili</span></div>`;
+        grp.innerHTML = `<div class="room-group-hdr"><span>${escHtml(r.short || r.name)}</span><span>${list.filter(i => !i.hidden).length} visibili</span></div>`;
         for (const it of list) {
           const isExisting = it.owner === 'esistente';
           const row = document.createElement('div');
           row.className = 'item-row' + (it.id === state.selectedId ? ' selected' : '') + (it.hidden ? ' hidden-item' : '');
           row.innerHTML = `
-            <span class="item-swatch" style="background:${it.color}"></span>
+            <span class="item-swatch" style="background:${escHtml(it.color)}"></span>
             <div class="item-info">
-              <div class="item-name">${it.name}</div>
+              <div class="item-name">${escHtml(it.name)}</div>
               <div class="item-dims">${it.w}×${it.d}×${it.h} cm${it.elev ? ` · h+${it.elev}` : ''}</div>
             </div>
             <span class="badge ${isExisting ? 'badge-existing' : 'badge-new'}">${isExisting ? 'Esistente' : 'Nuovo'}</span>
@@ -3988,15 +4152,15 @@
           row.addEventListener('click', e => {
             if (e.target.closest('.btn-vis')) { pushUndo(); it.hidden = !it.hidden; refreshAll(); }
             else if (e.target.closest('.btn-focus')) focusItem(it);
-            else selectItem(it.id, true);
+            else selectItem(it.id, !state.open2D || state.itemCardOpen);
           });
           grp.appendChild(row);
         }
         body.appendChild(grp);
       }
     } else if (state.dockTab === 'catalog') {
-      const catRoomOpts = ROOMS.map(r => `<option value="${r.id}" ${state.catalogRoom === r.id ? 'selected' : ''}>${r.name}</option>`).join('');
-      const custRoomOpts = ROOMS.map(r => `<option value="${r.id}" ${state.catalogRoom === r.id ? 'selected' : ''}>${r.name}</option>`).join('');
+      const catRoomOpts = ROOMS.map(r => `<option value="${escHtml(r.id)}" ${state.catalogRoom === r.id ? 'selected' : ''}>${escHtml(r.name)}</option>`).join('');
+      const custRoomOpts = ROOMS.map(r => `<option value="${escHtml(r.id)}" ${state.catalogRoom === r.id ? 'selected' : ''}>${escHtml(r.name)}</option>`).join('');
       let html = `
         <div class="field" style="margin-bottom:8px;">
           <label>Aggiungi nella stanza:</label>
@@ -4004,10 +4168,10 @@
         </div>
       `;
       for (const c of CATALOG) {
-        html += `<div class="cat-title">${c.cat}</div><div class="cat-grid">`;
+        html += `<div class="cat-title">${escHtml(c.cat)}</div><div class="cat-grid">`;
         c.items.forEach((ci, idx) => {
-          html += `<button class="cat-card" data-cat="${c.cat}" data-idx="${idx}">
-            <div class="cat-card-name">${ci.name}</div><div class="cat-card-dim">${ci.w}×${ci.d}×${ci.h} cm</div>
+          html += `<button class="cat-card" data-cat="${escHtml(c.cat)}" data-idx="${idx}">
+            <div class="cat-card-name">${escHtml(ci.name)}</div><div class="cat-card-dim">${ci.w}×${ci.d}×${ci.h} cm</div>
           </button>`;
         });
         html += `</div>`;
@@ -4109,7 +4273,9 @@
       });
       document.getElementById('btnExport').addEventListener('click', () => {
         const blob = new Blob([JSON.stringify({ items: state.items, ceilingH: state.ceilingH }, null, 2)], { type: 'application/json' });
-        const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = META.exportFilename || 'arredo_casa.json'; a.click();
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a'); a.href = url; a.download = META.exportFilename || 'arredo_casa.json'; a.click();
+        setTimeout(() => URL.revokeObjectURL(url), 1500);
       });
       document.getElementById('btnImport').addEventListener('click', () => document.getElementById('importFile').click());
       document.getElementById('importFile').addEventListener('change', e => {
@@ -4170,7 +4336,7 @@
       layer: tpl.layer || 'floor', cx: spot.cx, cz: spot.cz,
       w: tpl.w, d: tpl.d, h: tpl.h, elev: tpl.elev || 0, rotDeg: 0, color: tpl.color || '#f4f4f2'
     };
-    state.items.push(newItem); state.selectedId = id; state.dockTab = 'items';
+    state.items.push(newItem); state.selectedId = id; state.itemCardOpen = !state.open2D; state.dockTab = 'items';
     refreshAll();
   }
 
@@ -4181,8 +4347,8 @@
       box.innerHTML = `<span class="status-pill status-ok">✓ Nessuna collisione</span>`;
     } else {
       let html = '';
-      if (nc) html += `<span class="status-pill status-danger" title="${issues.collisions.map(c=>c.msg).join(' | ')}">⚠ ${nc} coll.</span>`;
-      if (nw) html += `<span class="status-pill status-warn" title="${issues.doorWarnings.map(w=>w.msg).join(' | ')}">⚠ ${nw} porte</span>`;
+      if (nc) html += `<span class="status-pill status-danger" title="${escHtml(issues.collisions.map(c=>c.msg).join(' | '))}">⚠ ${nc} coll.</span>`;
+      if (nw) html += `<span class="status-pill status-warn" title="${escHtml(issues.doorWarnings.map(w=>w.msg).join(' | '))}">⚠ ${nw} porte</span>`;
       box.innerHTML = html;
     }
   }
@@ -4202,7 +4368,7 @@
 
   function getTargetLightsList() {
     const r = lightingState.roomFilter, fid = lightingState.fixtureFilter;
-    return LIGHT_FIXTURES.filter(f => (r === 'all' || f.room === r) && (fid === 'all' || f.id === fid));
+    return LIGHT_FIXTURES.filter(f => (r === 'all' || f.room === r) && (fid === 'all' || f.id === fid) && (f.available === undefined || f.available));
   }
 
   function syncLightsPanelControls() {
@@ -4234,12 +4400,12 @@
   // =========================================================================
   function selectItem(id, openCard = true) {
     state.selectedId = id;
+    state.itemCardOpen = Boolean(openCard && id);
     draw2D();
     updateSelection3D();
     renderDock();
-    sync2DSelectedBar();
-    if (openCard && id) renderItemCard();
-    else if (!id) document.getElementById('itemCard').classList.remove('show');
+    renderItemCard();
+    updateTouchControlsVisibility();
   }
 
   function rotateSelected(delta) {
@@ -4301,7 +4467,10 @@
     document.getElementById('btnFallbackOpen2D').addEventListener('click', () => toggle2DPane(true));
     document.getElementById('btnToggleCatalog').addEventListener('click', () => toggleCatalogDock());
     document.getElementById('btnCloseCatalog').addEventListener('click', () => toggleCatalogDock(false));
-    document.getElementById('btnCloseItemCard').addEventListener('click', () => selectItem(null, false));
+    document.getElementById('btnCloseItemCard').addEventListener('click', () => {
+      if (state.open2D) setItemCardOpen(false);
+      else selectItem(null, false);
+    });
 
     // 2D mobile quick-edit bar
     document.getElementById('btn2dRotL').addEventListener('click', () => rotateSelected(-90));
@@ -4309,12 +4478,16 @@
     document.getElementById('btn2dLock').addEventListener('click', () => {
       const it = state.items.find(i => i.id === state.selectedId);
       if (!it) return;
-      pushUndo(); it.fixed = !it.fixed; renderItemCard(); sync2DSelectedBar(); saveStorage();
+      pushUndo(); it.fixed = !it.fixed; renderItemCard(); saveStorage();
     });
     document.getElementById('btn2dDetails').addEventListener('click', () => {
       if (!state.selectedId) return;
-      toggle2DPane(false);
-      renderItemCard();
+      if (window.innerWidth <= 900) {
+        toggle2DPane(false);
+        setItemCardOpen(true);
+      } else {
+        setItemCardOpen(!state.itemCardOpen);
+      }
     });
     document.getElementById('btn2dCloseSel').addEventListener('click', () => selectItem(null, false));
 
@@ -4441,15 +4614,15 @@
         const it = state.items.find(i => i.id === state.selectedId);
         if (!it || it.fixed) return;
         const step = e.shiftKey ? 10 : 2;
-        if (e.key === 'ArrowLeft')  { e.preventDefault(); pushUndo(); it.cx -= step; refreshAll(); }
-        if (e.key === 'ArrowRight') { e.preventDefault(); pushUndo(); it.cx += step; refreshAll(); }
-        if (e.key === 'ArrowUp')    { e.preventDefault(); pushUndo(); it.cz -= step; refreshAll(); }
-        if (e.key === 'ArrowDown')  { e.preventDefault(); pushUndo(); it.cz += step; refreshAll(); }
+        if (e.key === 'ArrowLeft')  { e.preventDefault(); pushUndo(); it.cx -= step; it.room = detectRoom(it.cx, it.cz).id; refreshAll(); }
+        if (e.key === 'ArrowRight') { e.preventDefault(); pushUndo(); it.cx += step; it.room = detectRoom(it.cx, it.cz).id; refreshAll(); }
+        if (e.key === 'ArrowUp')    { e.preventDefault(); pushUndo(); it.cz -= step; it.room = detectRoom(it.cx, it.cz).id; refreshAll(); }
+        if (e.key === 'ArrowDown')  { e.preventDefault(); pushUndo(); it.cz += step; it.room = detectRoom(it.cx, it.cz).id; refreshAll(); }
         if (e.key === 'Delete' || e.key === 'Backspace') {
           pushUndo();
           if (it.owner === 'esistente') it.hidden = true;
           else state.items = state.items.filter(x => x.id !== it.id);
-          state.selectedId = null; refreshAll();
+          state.selectedId = null; state.itemCardOpen = false; refreshAll();
         }
       }
     });
@@ -4491,7 +4664,8 @@
 
     const defaultRoomId = META.defaultRoomId || (ROOMS[0] && ROOMS[0].id) || 'soggiorno';
     const urlPreset = urlParams.get('preset');
-    const defaultPresetId = (urlPreset && PRESETS[urlPreset])
+    const hasUrlPreset = !!(urlPreset && PRESETS[urlPreset]);
+    const defaultPresetId = hasUrlPreset
       ? urlPreset
       : ((META.defaultPresetId && PRESETS[META.defaultPresetId]) ? META.defaultPresetId : Object.keys(PRESETS)[0]);
 
@@ -4529,7 +4703,7 @@
 
     applyMetaBranding();
     populateRoomSelects();
-    loadStorage();
+    loadStorage(hasUrlPreset);
     renderPresetSelects();
     analyzeLayout();
     updateStatusBar();
@@ -4541,8 +4715,8 @@
 
     loadScriptSeq([
       'https://cdn.jsdelivr.net/npm/three@0.145.0/build/three.min.js',
-      'https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js',
-      'https://unpkg.com/three@0.145.0/build/three.min.js'
+      'https://unpkg.com/three@0.145.0/build/three.min.js',
+      'https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js'
     ]).then(() => {
       init3D();
       const wmParam = (urlParams.get('wmode') || '').toLowerCase();

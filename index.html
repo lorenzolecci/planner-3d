@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="it">
 <head>
   <meta charset="UTF-8">
@@ -310,8 +310,8 @@
                   <rect x="424" y="303" width="84" height="38" rx="3" fill="#c49b6c" stroke="#4a351c" stroke-width="1.4"/>
                   <rect x="435" y="328" width="28" height="5" rx="1" fill="#1f242b"/>
                   <rect x="468" y="328" width="28" height="5" rx="1" fill="#1f242b"/>
-                  <rect x="454" y="314" width="22" height="7" rx="1.5" fill="#334155"/>
-                  <text x="466" y="313" text-anchor="middle" font-size="7.8" font-weight="800" fill="#3a2813">Scrivania</text>
+                  <rect x="454" y="317" width="22" height="6" rx="1.5" fill="#334155"/>
+                  <text x="466" y="312" text-anchor="middle" font-size="7.4" font-weight="800" fill="#3a2813">Scrivania</text>
                 </g>
 
                 <!-- ETICHETTE STANZE (posizionate fuori dagli arredi) -->
@@ -1007,6 +1007,9 @@
       function closeModal(id) {
         const modal = document.getElementById(id);
         if (!modal) return;
+        modal.querySelectorAll("video").forEach(function (v) {
+          try { v.pause(); } catch (e) {}
+        });
         modal.classList.remove("open");
         modal.setAttribute("aria-hidden", "true");
         if (lastFocused && typeof lastFocused.focus === "function") {
@@ -1090,9 +1093,8 @@
               : "";
             const msgText = SITE_CONFIG.whatsappMessage + (plan ? " (" + plan + ")" : "");
             body.innerHTML =
-              '<p>Il link diretto <strong>WhatsApp</strong> non è ancora impostato in questa preview locale.</p>' +
+              '<p>Il canale diretto <strong>WhatsApp</strong> è in fase di attivazione. Nel frattempo puoi copiare il messaggio qui sotto oppure aprire subito la Demo Live interattiva.</p>' +
               emailHtml +
-              '<p style="font-size:12.5px; color:var(--muted);">Per attivare subito il bottone su tutto il sito, inserisci il numero in <code>SITE_CONFIG.whatsappNumber</code> dentro <code>sito/index.html</code>.</p>' +
               '<div class="copy-box" id="waDraftBox"></div>' +
               '<div style="display:flex; flex-wrap:wrap; gap:8px; justify-content:flex-end;">' +
               '<a class="btn btn-sm" href="' + resolvedDemoUrl + '">Apri Demo Live</a>' +
@@ -1101,10 +1103,24 @@
             document.getElementById("waDraftBox").textContent = msgText;
             const copyBtn = document.getElementById("btnCopyWaDraft");
             copyBtn.addEventListener("click", function () {
+              const onCopied = function () { copyBtn.textContent = "Messaggio copiato"; };
+              const fallbackCopy = function () {
+                const ta = document.createElement("textarea");
+                ta.value = msgText;
+                ta.setAttribute("readonly", "");
+                ta.style.position = "fixed";
+                ta.style.opacity = "0";
+                document.body.appendChild(ta);
+                ta.select();
+                try {
+                  if (document.execCommand("copy")) onCopied();
+                } catch (e) {}
+                document.body.removeChild(ta);
+              };
               if (navigator.clipboard && navigator.clipboard.writeText) {
-                navigator.clipboard.writeText(msgText).then(function () {
-                  copyBtn.textContent = "Messaggio copiato";
-                });
+                navigator.clipboard.writeText(msgText).then(onCopied).catch(fallbackCopy);
+              } else {
+                fallbackCopy();
               }
             });
             openModal("contactModal");

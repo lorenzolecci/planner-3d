@@ -121,6 +121,10 @@ select:focus, input:focus { border-color: var(--accent); }
   font-size: 12px; font-weight: 700; color: var(--charcoal);
   min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; flex: 1;
 }
+.bar-2d-alert {
+  display: inline-flex; align-items: center; gap: 4px; flex-shrink: 0;
+}
+.bar-2d-alert:empty { display: none; }
 .bar-2d-actions { display: flex; align-items: center; gap: 5px; flex-shrink: 0; }
 
 /* =====================================================================
@@ -393,12 +397,25 @@ select:focus, input:focus { border-color: var(--accent); }
 }
 #droneTouchBtns button:active { background: var(--accent); }
 
-#pane3d.narrow .hud-top-row { top: 10px; left: 10px; right: 10px; }
-#pane3d.narrow #hudTopLeft { padding: 6px 8px; gap: 7px; }
-#pane3d.narrow .hud-room-title { font-size: 13.5px; }
-#pane3d.narrow .hud-subbar select { max-width: 140px; }
+#pane3d.narrow .hud-top-row { top: 10px; left: 10px; right: 10px; gap: 6px; }
+#pane3d.narrow .hud-left-col { gap: 4px; }
+#pane3d.narrow .brand-banner { padding: 4px 6px; gap: 6px; border-radius: 10px; }
+#pane3d.narrow .brand-subtitle { display: none; }
+#pane3d.narrow .brand-cta { padding: 4px 8px; font-size: 10.5px; }
+#pane3d.narrow #hudTopLeft { padding: 5px 8px; gap: 7px; border-radius: 11px; }
+#pane3d.narrow .hud-icon-btn { width: 29px; height: 29px; font-size: 13.5px; }
+#pane3d.narrow .hud-room-title { font-size: 13px; }
+#pane3d.narrow .hud-lights-btn { padding: 5px 9px; font-size: 11px; }
+#pane3d.narrow #hudTopRight { gap: 4px; }
+#pane3d.narrow .mode-switcher { padding: 3px; }
+#pane3d.narrow .mode-switcher button { padding: 5px 10px; font-size: 11.5px; }
+#pane3d.narrow .hud-subbar { padding: 4px 6px; gap: 4px; }
+#pane3d.narrow .hud-subbar-label { display: none; }
+#pane3d.narrow .hud-subbar select { max-width: 118px; font-size: 11px; height: 26px; padding: 3px 6px; }
+#pane3d.narrow .wall-seg button { padding: 3px 6px; font-size: 10.5px; }
 #pane3d.narrow #hudBottomRightHint { display: none !important; }
 #pane3d.narrow #aimPrompt { bottom: 68px; font-size: 11px; }
+#pane3d.narrow #lightsPanel { bottom: 72px; }
 
 /* =====================================================================
    FLOATING CARDS: LUCI & SELECTED ITEM INSPECTOR
@@ -602,6 +619,11 @@ details.dims-details[open] summary { margin-bottom: 8px; }
 /* =====================================================================
    RESPONSIVE SMARTPHONE & TOUCH LAYOUT
    ===================================================================== */
+@media (min-width: 901px) {
+  #workspace.both-open #pane2d { flex: 0 0 40%; min-width: 310px; }
+  #workspace.both-open #catalogueDock { flex: 0 0 285px; width: 285px; }
+}
+
 @media (max-width: 900px) {
   #pane2d.open { flex: 0 0 100%; max-width: 100%; position: absolute; inset: 0; z-index: 30; }
   #catalogueDock.open { position: absolute; right: 0; top: 0; bottom: 0; z-index: 35; }
@@ -632,10 +654,10 @@ details.dims-details[open] summary { margin-bottom: 8px; }
   #hudTopRight { width: 100%; align-items: stretch; gap: 5px; }
   .mode-switcher { width: 100%; justify-content: space-between; padding: 3px; }
   .mode-switcher button { flex: 1; padding: 6px 6px; font-size: 11.5px; text-align: center; }
-  .hud-subbar { width: 100%; padding: 4px 7px; gap: 5px; }
+  .hud-subbar { width: 100%; padding: 4px 6px; gap: 4px; }
   .hud-subbar-label { display: none; }
-  .hud-subbar select { flex: 1; min-width: 0; max-width: none; font-size: 11px; height: 28px; }
-  .wall-seg button { padding: 4px 6px; font-size: 10.5px; }
+  .hud-subbar select { flex: 1; min-width: 0; max-width: none; font-size: 10.5px; height: 27px; padding: 3px 5px; }
+  .wall-seg button { padding: 3px 5px; font-size: 10px; }
 
   #hudBottomLeft { bottom: 26px; left: 8px; right: 8px; max-width: none; gap: 5px; }
   .hud-dock-btn { padding: 7px 10px; font-size: 11.5px; }
@@ -651,6 +673,6 @@ details.dims-details[open] summary { margin-bottom: 8px; }
   #btnTouchJump { right: 12px; bottom: 78px; width: 54px; height: 54px; }
   #droneTouchBtns { right: 12px; bottom: 74px; }
 
-  #itemCard { bottom: 70px; left: 8px; right: 8px; width: auto; max-height: calc(100% - 210px); }
-  #lightsPanel { bottom: 70px; right: 8px; left: 8px; width: auto; max-height: calc(100% - 210px); }
+  #itemCard { bottom: 70px; left: 8px; right: 8px; width: auto; max-height: calc(100% - 230px); }
+  #lightsPanel { bottom: 70px; right: 8px; left: 8px; width: auto; max-height: calc(100% - 230px); }
 }
