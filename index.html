@@ -113,213 +113,272 @@
             </div>
 
             <div class="plan-svg-wrap">
-              <svg class="plan-svg" viewBox="0 0 560 370" role="img" aria-label="Pianta architettonica quotata in scala 1:1 cm del Trilocale Demo da 53 mq">
+              <svg class="plan-svg" viewBox="-115 -60 1215 820" role="img" aria-label="Pianta architettonica fedele in scala 1:1 cm del Trilocale Demo da 53 mq">
                 <defs>
-                  <pattern id="grid20" width="16" height="16" patternUnits="userSpaceOnUse">
-                    <path d="M 16 0 L 0 0 0 16" fill="none" stroke="#ece9e1" stroke-width="0.7"/>
+                  <pattern id="grid50" width="50" height="50" patternUnits="userSpaceOnUse">
+                    <path d="M 50 0 L 0 0 0 50" fill="none" stroke="#ece9e1" stroke-width="1.2"/>
                   </pattern>
                 </defs>
-                <rect x="0" y="0" width="560" height="370" rx="8" fill="#fbfaf7"/>
-                <rect x="14" y="14" width="532" height="342" fill="url(#grid20)"/>
+                <rect x="-115" y="-60" width="1215" height="820" rx="14" fill="#fbfaf7"/>
+                <rect x="-45" y="-45" width="1130" height="788" fill="url(#grid50)"/>
 
-                <!-- STANZE -->
-                <rect x="24" y="22" width="248" height="218" fill="#f1f3f4" stroke="#1f242b" stroke-width="4.5"/>
-                <line x1="24" y1="240" x2="272" y2="240" stroke="#256f6c" stroke-width="6.5"/>
-                <rect x="284" y="22" width="250" height="142" fill="#f1f3f4" stroke="#1f242b" stroke-width="4.5"/>
-                <rect x="284" y="169" width="86" height="71" fill="#f1f3f4" stroke="#1f242b" stroke-width="4"/>
-                <rect x="375" y="169" width="159" height="71" fill="#f4eee3" stroke="#1f242b" stroke-width="4"/>
-                <rect x="284" y="245" width="250" height="106" fill="#f1f3f4" stroke="#1f242b" stroke-width="4.5"/>
+                <!-- PAVIMENTI STANZE (coordinate 1:1 cm da casa.json) -->
+                <rect x="0" y="0" width="496" height="432" fill="#f1f3f4"/>
+                <rect x="540" y="0" width="500" height="280" fill="#f1f3f4"/>
+                <rect x="540" y="290" width="172" height="142" fill="#f1f3f4"/>
+                <rect x="722" y="290" width="318" height="142" fill="#f4eee3"/>
+                <rect x="540" y="480" width="500" height="218" fill="#f1f3f4"/>
+                <!-- Nicchia libreria studio -->
+                <rect x="923" y="446" width="90" height="34" fill="#f1f3f4"/>
 
-                <!-- FINESTRE (muri esterni) -->
-                <g fill="#ffffff" stroke="#256f6c" stroke-width="1.3">
-                  <rect x="21" y="56" width="6" height="44"/>
-                  <rect x="21" y="156" width="6" height="42"/>
-                  <rect x="531" y="64" width="6" height="46"/>
-                  <rect x="531" y="186" width="6" height="34"/>
-                  <rect x="531" y="276" width="6" height="44"/>
+                <!-- SOGLIE PORTE & VARCHI -->
+                <rect x="-45" y="323" width="45" height="91" fill="#eae6de"/>
+                <rect x="496" y="315" width="44" height="92" fill="#f1f3f4"/>
+                <rect x="560" y="432" width="81" height="48" fill="#f1f3f4"/>
+
+                <!-- MURI REALI (ARCH.wallSegments 1:1 cm) -->
+                <g fill="#2b313a">
+                  <!-- Perimetro Ovest (con apertura finestra 61..152 e ingresso 323..414) -->
+                  <rect x="-45" y="-45" width="45" height="106"/>
+                  <rect x="-45" y="152" width="45" height="171"/>
+                  <rect x="-45" y="414" width="45" height="66"/>
+                  <!-- Perimetro Nord -->
+                  <rect x="0" y="-45" width="1085" height="45"/>
+                  <!-- Perimetro Est (con finestre 89..180, 332..424, 568..659) -->
+                  <rect x="1040" y="0" width="45" height="89"/>
+                  <rect x="1040" y="180" width="45" height="152"/>
+                  <rect x="1040" y="424" width="45" height="144"/>
+                  <rect x="1040" y="659" width="45" height="84"/>
+                  <!-- Perimetro Sud Soggiorno + Estensione Camera/Studio -->
+                  <rect x="0" y="432" width="540" height="48"/>
+                  <rect x="496" y="480" width="44" height="263"/>
+                  <rect x="540" y="698" width="500" height="45"/>
+                  <!-- Muro di spina Soggiorno / Zona Notte (varco disimpegno 315..407) -->
+                  <rect x="496" y="0" width="44" height="315"/>
+                  <rect x="496" y="407" width="44" height="25"/>
+                  <!-- Tramezzo Camera / Disimpegno+Bagno (porta camera 610..691) -->
+                  <rect x="540" y="280" width="70" height="10"/>
+                  <rect x="691" y="280" width="349" height="10"/>
+                  <!-- Tramezzo Disimpegno / Bagno (porta bagno 300..382) -->
+                  <rect x="712" y="290" width="10" height="10"/>
+                  <rect x="712" y="382" width="10" height="50"/>
+                  <!-- Muro portante Disimpegno+Bagno / Studio (scorrevole 560..641 + nicchia 923..1013) -->
+                  <rect x="540" y="432" width="20" height="48"/>
+                  <rect x="641" y="432" width="282" height="48"/>
+                  <rect x="923" y="432" width="90" height="14"/>
+                  <rect x="1013" y="432" width="27" height="48"/>
+                  <!-- Spallette nicchia caldaia -->
+                  <rect x="0" y="50" width="42" height="10"/>
                 </g>
+                <!-- Parete d'accento verde ottanio Sud Soggiorno -->
+                <rect x="0" y="432" width="496" height="12" fill="#256f6c"/>
 
-                <!-- PORTE + ARCHI APERTURA + PORTA SCORREVOLE -->
-                <line x1="272" y1="184" x2="284" y2="184" stroke="#f1f3f4" stroke-width="18"/>
-                <path d="M284 176 L306 176 A22 22 0 0 1 284 198" fill="none" stroke="#8b949e" stroke-width="1" stroke-dasharray="2.5 2"/>
-                <line x1="330" y1="164" x2="360" y2="164" stroke="#f1f3f4" stroke-width="6"/>
-                <path d="M332 164 L332 140 A24 24 0 0 1 356 164" fill="none" stroke="#8b949e" stroke-width="1" stroke-dasharray="2.5 2"/>
-                <line x1="370" y1="186" x2="375" y2="186" stroke="#f4eee3" stroke-width="18"/>
-                <path d="M376 178 L396 178 A20 20 0 0 1 376 198" fill="none" stroke="#8b949e" stroke-width="1" stroke-dasharray="2.5 2"/>
-                <!-- Porta scorrevole Studio -->
-                <line x1="312" y1="242" x2="356" y2="242" stroke="#f1f3f4" stroke-width="7"/>
-                <line x1="308" y1="248" x2="366" y2="248" stroke="#475569" stroke-width="2.2"/>
-
-                <!-- CUCINA DETTAGLIATA (lavello + 4 fuochi + piano + frigo inox + caldaia) -->
+                <!-- 4 FINESTRE REALI + TERMOSIFONI -->
                 <g>
-                  <!-- Nicchia caldaia -->
-                  <rect x="27" y="26" width="17" height="22" rx="2" fill="#e5e7eb" stroke="#64748b" stroke-width="1.1"/>
-                  <circle cx="35.5" cy="37" r="3.2" fill="#ffffff" stroke="#64748b" stroke-width="0.9"/>
-                  <!-- Piano cucina 240 cm -->
-                  <rect x="46" y="26" width="118" height="30" rx="2" fill="#ffffff" stroke="#475569" stroke-width="1.3"/>
-                  <!-- Lavello doppia vasca + rubinetto -->
-                  <rect x="52" y="30" width="24" height="20" rx="2" fill="#eef4f7" stroke="#64748b" stroke-width="1"/>
-                  <line x1="64" y1="30" x2="64" y2="50" stroke="#94a3b8" stroke-width="0.9"/>
-                  <circle cx="64" cy="28.5" r="1.6" fill="#475569"/>
-                  <!-- Piano cottura 4 fuochi -->
-                  <rect x="86" y="30" width="32" height="21" rx="2" fill="#f8fafc" stroke="#475569" stroke-width="1"/>
-                  <circle cx="95" cy="36.5" r="3.4" fill="none" stroke="#1f242b" stroke-width="1.2"/>
-                  <circle cx="109" cy="36.5" r="2.7" fill="none" stroke="#1f242b" stroke-width="1.2"/>
-                  <circle cx="95" cy="45" r="2.7" fill="none" stroke="#1f242b" stroke-width="1.2"/>
-                  <circle cx="109" cy="45" r="3.4" fill="none" stroke="#1f242b" stroke-width="1.2"/>
-                  <!-- Frigo Inox -->
-                  <rect x="167" y="26" width="28" height="31" rx="2.5" fill="#475569" stroke="#1f242b" stroke-width="1.3"/>
-                  <line x1="171" y1="54" x2="191" y2="54" stroke="#cbd5e1" stroke-width="1.6"/>
-                  <text x="142" y="44" text-anchor="middle" font-size="7.5" font-weight="700" fill="#475569">Cucina</text>
-                  <text x="181" y="44" text-anchor="middle" font-size="7.2" font-weight="700" fill="#ffffff">Frigo</text>
+                  <!-- Finestra Soggiorno (-45, 61, 45, 91) + rad (2, 66, 10, 81) -->
+                  <rect x="-36" y="61" width="28" height="91" fill="#dceef7" stroke="#4f86a8" stroke-width="3"/>
+                  <line x1="-22" y1="61" x2="-22" y2="152" stroke="#4f86a8" stroke-width="2.5"/>
+                  <rect x="2" y="66" width="10" height="81" rx="2" fill="#e5e7eb" stroke="#9ca3af" stroke-width="2"/>
+                  <!-- Finestra Camera (1040, 89, 45, 91) + rad (1028, 94, 10, 81) -->
+                  <rect x="1048" y="89" width="28" height="91" fill="#dceef7" stroke="#4f86a8" stroke-width="3"/>
+                  <line x1="1062" y1="89" x2="1062" y2="180" stroke="#4f86a8" stroke-width="2.5"/>
+                  <rect x="1028" y="94" width="10" height="81" rx="2" fill="#e5e7eb" stroke="#9ca3af" stroke-width="2"/>
+                  <!-- Finestra Bagno (1040, 332, 45, 92) + rad (1028, 337, 10, 82) -->
+                  <rect x="1048" y="332" width="28" height="92" fill="#dceef7" stroke="#4f86a8" stroke-width="3"/>
+                  <line x1="1062" y1="332" x2="1062" y2="424" stroke="#4f86a8" stroke-width="2.5"/>
+                  <rect x="1028" y="337" width="10" height="82" rx="2" fill="#e5e7eb" stroke="#9ca3af" stroke-width="2"/>
+                  <!-- Finestra Studio (1040, 568, 45, 91) + rad (1028, 573, 10, 81) -->
+                  <rect x="1048" y="568" width="28" height="91" fill="#dceef7" stroke="#4f86a8" stroke-width="3"/>
+                  <line x1="1062" y1="568" x2="1062" y2="659" stroke="#4f86a8" stroke-width="2.5"/>
+                  <rect x="1028" y="573" width="10" height="81" rx="2" fill="#e5e7eb" stroke="#9ca3af" stroke-width="2"/>
                 </g>
 
-                <!-- MOBILE TV + TV 55" (parete Est Soggiorno) -->
+                <!-- PORTA D'INGRESSO (evidenziata: soglia + settore + anta blindata + badge INGRESSO ->) -->
                 <g>
-                  <rect x="250" y="92" width="16" height="78" rx="2" fill="#ffffff" stroke="#475569" stroke-width="1.2"/>
-                  <line x1="250" y1="118" x2="266" y2="118" stroke="#cbd5e1" stroke-width="0.9"/>
-                  <line x1="250" y1="144" x2="266" y2="144" stroke="#cbd5e1" stroke-width="0.9"/>
-                  <rect x="265" y="102" width="4.5" height="58" rx="1" fill="#1f242b"/>
-                  <text x="242" y="134" text-anchor="end" font-size="8" font-weight="800" fill="#1f242b">TV</text>
+                  <path d="M 0 323 A 91 91 0 0 1 91 414 L 0 414 Z" fill="rgba(37, 111, 108, 0.14)" stroke="#256f6c" stroke-width="3" stroke-dasharray="8 6"/>
+                  <line x1="0" y1="414" x2="52" y2="339" stroke="#3b2e26" stroke-width="11" stroke-linecap="round"/>
+                  <circle cx="0" cy="414" r="5" fill="#1f242b"/>
+                  <!-- Badge esterno INGRESSO -->
+                  <rect x="-108" y="344" width="100" height="48" rx="10" fill="#256f6c"/>
+                  <text x="-58" y="364" text-anchor="middle" font-size="14" font-weight="800" fill="#ffffff" letter-spacing="0.4">INGRESSO</text>
+                  <path d="M -78 378 H -32 M -40 371 L -31 378 L -40 385" fill="none" stroke="#ffffff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
                 </g>
 
-                <!-- BAGNO DETTAGLIATO (lavatrice + box doccia + bidet + WC + lavabo) -->
+                <!-- PORTE INTERNE REALI -->
                 <g>
-                  <!-- Lavatrice -->
-                  <rect x="380" y="206" width="28" height="29" rx="2.5" fill="#ffffff" stroke="#475569" stroke-width="1.2"/>
-                  <circle cx="394" cy="221" r="8.5" fill="#eef4f7" stroke="#64748b" stroke-width="1"/>
-                  <!-- Box doccia vetro -->
-                  <rect x="413" y="201" width="54" height="34" rx="2.5" fill="#d9edf6" stroke="#3b7899" stroke-width="1.3"/>
-                  <line x1="413" y1="201" x2="467" y2="235" stroke="#93c5dd" stroke-width="0.9" stroke-dasharray="3 2"/>
-                  <circle cx="440" cy="218" r="2.8" fill="#ffffff" stroke="#3b7899" stroke-width="1"/>
-                  <text x="440" y="231" text-anchor="middle" font-size="7" font-weight="700" fill="#1e4e68">Doccia</text>
-                  <!-- Bidet & WC -->
-                  <rect x="474" y="211" width="18" height="23" rx="8" fill="#ffffff" stroke="#475569" stroke-width="1.1"/>
-                  <ellipse cx="483" cy="223" rx="5" ry="6.5" fill="#f1f5f9" stroke="#94a3b8" stroke-width="0.9"/>
-                  <rect x="498" y="209" width="20" height="25" rx="9" fill="#ffffff" stroke="#475569" stroke-width="1.1"/>
-                  <ellipse cx="508" cy="223" rx="6" ry="7.5" fill="#f1f5f9" stroke="#94a3b8" stroke-width="0.9"/>
-                  <!-- Mobile lavabo -->
-                  <rect x="488" y="173" width="38" height="20" rx="2" fill="#ede6d4" stroke="#64748b" stroke-width="1.1"/>
-                  <ellipse cx="507" cy="183" rx="11" ry="6" fill="#ffffff" stroke="#64748b" stroke-width="1"/>
+                  <!-- Porta Camera (apre verso Nord dentro Camera) -->
+                  <path d="M 610 199 A 81 81 0 0 1 691 280 L 610 280 Z" fill="rgba(37, 111, 108, 0.06)" stroke="#7e8894" stroke-width="2.5" stroke-dasharray="7 5"/>
+                  <line x1="610" y1="280" x2="610" y2="199" stroke="#475569" stroke-width="6" stroke-linecap="round"/>
+                  <!-- Porta Bagno (apre verso Ovest dentro Disimpegno) -->
+                  <path d="M 712 382 A 82 82 0 0 1 630 300 L 712 300 Z" fill="rgba(37, 111, 108, 0.06)" stroke="#7e8894" stroke-width="2.5" stroke-dasharray="7 5"/>
+                  <line x1="712" y1="300" x2="630" y2="300" stroke="#475569" stroke-width="6" stroke-linecap="round"/>
+                  <!-- Porta Scorrevole Studio -->
+                  <rect x="560" y="482" width="168" height="8" fill="none" stroke="#256f6c" stroke-width="2.5" stroke-dasharray="8 6"/>
+                  <rect x="635" y="481" width="84" height="6" fill="#ffffff" stroke="#475569" stroke-width="2.5"/>
                 </g>
 
-                <!-- CAMERA MATRIMONIALE DETTAGLIATA (armadio specchi + letto + cuscini + comodini + abat-jour + cassettiera) -->
+                <!-- ARREDI COMUNI FISSI (1:1 cm da casa.json) -->
+                <!-- Caldaia + Nicchia (2, 5, 38, 40) -->
                 <g>
-                  <!-- Armadio 6 ante (2 specchi centrali) -->
-                  <rect x="289" y="30" width="28" height="126" rx="2" fill="#ffffff" stroke="#475569" stroke-width="1.3"/>
-                  <rect x="312" y="72" width="5" height="42" fill="#cfe4ee" stroke="#5b8ca8" stroke-width="0.9"/>
-                  <line x1="289" y1="51" x2="317" y2="51" stroke="#cbd5e1" stroke-width="0.9"/>
-                  <line x1="289" y1="72" x2="317" y2="72" stroke="#94a3b8" stroke-width="0.9"/>
-                  <line x1="289" y1="93" x2="317" y2="93" stroke="#94a3b8" stroke-width="0.9"/>
-                  <line x1="289" y1="114" x2="317" y2="114" stroke="#94a3b8" stroke-width="0.9"/>
-                  <line x1="289" y1="135" x2="317" y2="135" stroke="#cbd5e1" stroke-width="0.9"/>
-                  <text x="303" y="96" text-anchor="middle" font-size="7.5" font-weight="700" fill="#475569" transform="rotate(-90 303 96)">Armadio</text>
-                  <!-- Comodino SX + abat-jour gialla -->
-                  <rect x="350" y="28" width="21" height="19" rx="2" fill="#ffffff" stroke="#475569" stroke-width="1.1"/>
-                  <circle cx="360.5" cy="37.5" r="4.5" fill="#facc15" stroke="#a16207" stroke-width="1"/>
-                  <!-- Letto matrimoniale con testiera, 2 guanciali e risvolto -->
-                  <rect x="374" y="27" width="84" height="98" rx="4" fill="#ffffff" stroke="#334155" stroke-width="1.5"/>
-                  <rect x="374" y="27" width="84" height="7" rx="2" fill="#cbd5e1" stroke="#475569" stroke-width="1"/>
-                  <rect x="382" y="38" width="31" height="17" rx="4" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.1"/>
-                  <rect x="419" y="38" width="31" height="17" rx="4" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.1"/>
-                  <path d="M374 68 H458" stroke="#64748b" stroke-width="1.2"/>
-                  <rect x="375" y="68" width="82" height="56" rx="2" fill="#f1f5f9"/>
-                  <text x="416" y="100" text-anchor="middle" font-size="8" font-weight="700" fill="#334155">Letto mat.</text>
-                  <!-- Comodino DX + abat-jour gialla -->
-                  <rect x="461" y="28" width="21" height="19" rx="2" fill="#ffffff" stroke="#475569" stroke-width="1.1"/>
-                  <circle cx="471.5" cy="37.5" r="4.5" fill="#facc15" stroke="#a16207" stroke-width="1"/>
-                  <!-- Cassettiera -->
-                  <rect x="488" y="138" width="38" height="20" rx="2" fill="#ffffff" stroke="#475569" stroke-width="1.1"/>
+                  <rect x="2" y="5" width="38" height="40" rx="4" fill="#f4f4f2" stroke="#4b5563" stroke-width="2.5"/>
+                  <rect x="6" y="35" width="30" height="8" rx="2" fill="#3b82b6"/>
                 </g>
-
-                <!-- LETTO SINGOLO STUDIO (comune a entrambi) -->
+                <!-- Blocco Cucina + Pensili (46, 1, 240, 60) -->
                 <g>
-                  <rect x="294" y="295" width="96" height="48" rx="4" fill="#2c3e50" stroke="#1f242b" stroke-width="1.4"/>
-                  <rect x="294" y="295" width="7" height="48" rx="2" fill="#1f242b"/>
-                  <rect x="304" y="303" width="16" height="32" rx="3" fill="#ffffff" stroke="#94a3b8" stroke-width="1"/>
-                  <line x1="326" y1="295" x2="326" y2="343" stroke="#1e293b" stroke-width="1.2"/>
-                  <text x="357" y="322" text-anchor="middle" font-size="8" font-weight="700" fill="#ffffff">Letto ospiti</text>
+                  <rect x="46" y="1" width="240" height="60" rx="3" fill="#f5f5f3" stroke="#4b5563" stroke-width="2.5"/>
+                  <rect x="60" y="9" width="62" height="42" rx="3" fill="#eef4f7" stroke="#64748b" stroke-width="2"/>
+                  <rect x="64" y="13" width="34" height="34" rx="2" fill="#dcebf2" stroke="#64748b" stroke-width="1.8"/>
+                  <rect x="171" y="8" width="50" height="44" rx="3" fill="#f8fafc" stroke="#475569" stroke-width="2"/>
+                  <circle cx="184" cy="22" r="6" fill="none" stroke="#1f242b" stroke-width="2"/>
+                  <circle cx="208" cy="22" r="6" fill="none" stroke="#1f242b" stroke-width="2"/>
+                  <circle cx="184" cy="40" r="6" fill="none" stroke="#1f242b" stroke-width="2"/>
+                  <circle cx="208" cy="40" r="6" fill="none" stroke="#1f242b" stroke-width="2"/>
+                  <text x="255" y="36" text-anchor="middle" font-size="14" font-weight="700" fill="#1f242b">Cucina</text>
+                </g>
+                <!-- Frigo Inox (289, 1, 60, 62) -->
+                <g>
+                  <rect x="289" y="1" width="60" height="62" rx="4" fill="#484d53" stroke="#1f242b" stroke-width="2.5"/>
+                  <text x="319" y="36" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">Frigo</text>
+                </g>
+                <!-- Mobile TV + TV 55" (452, 145, 42, 160 & 486, 163, 8, 124) -->
+                <g>
+                  <rect x="452" y="145" width="42" height="160" rx="3" fill="#f7f7f5" stroke="#4b5563" stroke-width="2.5"/>
+                  <line x1="452" y1="198" x2="494" y2="198" stroke="#cbd5e1" stroke-width="2"/>
+                  <line x1="452" y1="252" x2="494" y2="252" stroke="#cbd5e1" stroke-width="2"/>
+                  <rect x="486" y="163" width="8" height="124" rx="2" fill="#1c2026"/>
+                  <text x="470" y="230" text-anchor="middle" font-size="14" font-weight="800" fill="#1f242b" transform="rotate(-90 470 230)">Mobile TV</text>
+                </g>
+                <!-- Bagno: Lavatrice (726, 370, 62, 60), Doccia (792, 364, 102, 66), Bidet (923, 378, 38, 52), WC (976, 377, 38, 54), Lavabo (927, 292, 78, 44) -->
+                <g>
+                  <rect x="726" y="370" width="62" height="60" rx="4" fill="#f4f4f2" stroke="#4b5563" stroke-width="2.5"/>
+                  <rect x="741" y="368" width="32" height="5" fill="#64748b"/>
+                  <rect x="792" y="364" width="102" height="66" rx="4" fill="#cfe4ee" stroke="#4b5563" stroke-width="2.5"/>
+                  <line x1="796" y1="368" x2="890" y2="426" stroke="#7aa3b8" stroke-width="1.8"/>
+                  <line x1="890" y1="368" x2="796" y2="426" stroke="#7aa3b8" stroke-width="1.8"/>
+                  <circle cx="843" cy="397" r="6" fill="#ffffff" stroke="#4f86a8" stroke-width="2"/>
+                  <text x="843" y="401" text-anchor="middle" font-size="14" font-weight="700" fill="#1e4e68">Doccia</text>
+                  <rect x="923" y="378" width="38" height="52" rx="14" fill="#ffffff" stroke="#4b5563" stroke-width="2.2"/>
+                  <ellipse cx="942" cy="402" rx="12" ry="18" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.8"/>
+                  <rect x="976" y="377" width="38" height="54" rx="14" fill="#ffffff" stroke="#4b5563" stroke-width="2.2"/>
+                  <ellipse cx="995" cy="402" rx="12" ry="18" fill="#d4a36a" stroke="#64748b" stroke-width="1.8"/>
+                  <rect x="927" y="292" width="78" height="44" rx="4" fill="#ede6d4" stroke="#4b5563" stroke-width="2.2"/>
+                  <ellipse cx="966" cy="316" rx="24" ry="13" fill="#ffffff" stroke="#64748b" stroke-width="1.8"/>
+                </g>
+                <!-- Camera: Armadio (542, 8, 60, 264), Letto Mat. (745, 3, 172, 204), Comodini (695/921, 3, 46, 40), Cassettiera (945, 233, 80, 44) -->
+                <g>
+                  <rect x="542" y="8" width="60" height="264" rx="3" fill="#f4f4f2" stroke="#4b5563" stroke-width="2.5"/>
+                  <rect x="598" y="96" width="5" height="88" fill="#a8d1e7"/>
+                  <line x1="542" y1="52" x2="602" y2="52" stroke="#cbd5e1" stroke-width="1.8"/>
+                  <line x1="542" y1="96" x2="602" y2="96" stroke="#94a3b8" stroke-width="1.8"/>
+                  <line x1="542" y1="140" x2="602" y2="140" stroke="#94a3b8" stroke-width="1.8"/>
+                  <line x1="542" y1="184" x2="602" y2="184" stroke="#94a3b8" stroke-width="1.8"/>
+                  <line x1="542" y1="228" x2="602" y2="228" stroke="#cbd5e1" stroke-width="1.8"/>
+                  <text x="572" y="140" text-anchor="middle" font-size="16" font-weight="700" fill="#1f242b" transform="rotate(-90 572 140)">Armadio 6 Ante</text>
+
+                  <rect x="695" y="3" width="46" height="40" rx="3" fill="#f4f4f2" stroke="#4b5563" stroke-width="2.2"/>
+                  <circle cx="718" cy="23" r="9" fill="#facc15" stroke="#a16207" stroke-width="2"/>
+                  <rect x="921" y="3" width="46" height="40" rx="3" fill="#f4f4f2" stroke="#4b5563" stroke-width="2.2"/>
+                  <circle cx="944" cy="23" r="9" fill="#facc15" stroke="#a16207" stroke-width="2"/>
+
+                  <rect x="745" y="3" width="172" height="204" rx="6" fill="#f3f3f1" stroke="#334155" stroke-width="2.8"/>
+                  <rect x="757" y="11" width="68" height="36" rx="5" fill="#ffffff" stroke="#94a3b8" stroke-width="1.8"/>
+                  <rect x="837" y="11" width="68" height="36" rx="5" fill="#ffffff" stroke="#94a3b8" stroke-width="1.8"/>
+                  <rect x="748" y="57" width="166" height="146" rx="3" fill="rgba(105, 30, 48, 0.16)"/>
+                  <text x="831" y="135" text-anchor="middle" font-size="17" font-weight="700" fill="#1f242b">Letto mat.</text>
+
+                  <rect x="945" y="233" width="80" height="44" rx="3" fill="#f4f4f2" stroke="#4b5563" stroke-width="2.2"/>
+                </g>
+                <!-- Studio comune: Letto singolo ospiti (543, 601, 200, 94) -->
+                <g>
+                  <rect x="543" y="601" width="200" height="94" rx="6" fill="#26201d" stroke="#1f242b" stroke-width="2.6"/>
+                  <rect x="551" y="613" width="32" height="70" rx="4" fill="#ffffff" stroke="#94a3b8" stroke-width="1.8"/>
+                  <rect x="589" y="604" width="150" height="88" rx="3" fill="rgba(30, 78, 121, 0.55)"/>
+                  <text x="664" y="653" text-anchor="middle" font-size="16" font-weight="700" fill="#ffffff">Letto ospiti</text>
                 </g>
 
-                <!-- LAYER DINAMICO: STATO ATTUALE -->
+                <!-- LAYER DINAMICO: STATO ATTUALE (1:1 cm da presets.stato_attuale) -->
                 <g id="svgLayerAttuale">
-                  <!-- Carrellino cucina -->
-                  <rect x="200" y="27" width="24" height="18" rx="2" fill="#ffffff" stroke="#64748b" stroke-width="1.1"/>
-                  <!-- Tavolo + 4 sedie -->
-                  <rect x="50" y="96" width="16" height="8" rx="3" fill="#e2e8f0" stroke="#64748b" stroke-width="1"/>
-                  <rect x="78" y="96" width="16" height="8" rx="3" fill="#e2e8f0" stroke="#64748b" stroke-width="1"/>
-                  <rect x="50" y="142" width="16" height="8" rx="3" fill="#e2e8f0" stroke="#64748b" stroke-width="1"/>
-                  <rect x="78" y="142" width="16" height="8" rx="3" fill="#e2e8f0" stroke="#64748b" stroke-width="1"/>
-                  <rect x="42" y="104" width="60" height="38" rx="3" fill="#ffffff" stroke="#334155" stroke-width="1.4"/>
-                  <text x="72" y="126" text-anchor="middle" font-size="8" font-weight="700" fill="#334155">Tavolo</text>
-                  <!-- Divano 3 posti salvia con schienale, braccioli e 2 cuscini -->
-                  <rect x="104" y="185" width="114" height="46" rx="6" fill="#7b8d84" stroke="#2c3a34" stroke-width="1.6"/>
-                  <rect x="104" y="217" width="114" height="14" rx="4" fill="#687a71" stroke="#2c3a34" stroke-width="1.1"/>
-                  <rect x="104" y="187" width="14" height="42" rx="4" fill="#687a71" stroke="#2c3a34" stroke-width="1.1"/>
-                  <rect x="204" y="187" width="14" height="42" rx="4" fill="#687a71" stroke="#2c3a34" stroke-width="1.1"/>
-                  <line x1="161" y1="186" x2="161" y2="217" stroke="#2c3a34" stroke-width="1.1"/>
-                  <text x="161" y="206" text-anchor="middle" font-size="8.5" font-weight="800" fill="#ffffff">Divano</text>
-                  <!-- Scrivania esistente + sedia -->
-                  <circle cx="461" cy="292" r="10" fill="#475569" stroke="#1f242b" stroke-width="1.2"/>
-                  <rect x="424" y="303" width="76" height="35" rx="3" fill="#374151" stroke="#1f242b" stroke-width="1.4"/>
-                  <text x="462" y="324" text-anchor="middle" font-size="8" font-weight="700" fill="#ffffff">Scrivania</text>
+                  <!-- Carrellino cucina (354, 2, 60, 40) -->
+                  <rect x="354" y="2" width="60" height="40" rx="3" fill="#f4f4f2" stroke="#4b5563" stroke-width="2.2"/>
+                  <!-- Tavolo (38, 158, 120, 80) + 4 sedie -->
+                  <rect x="49" y="119" width="38" height="38" rx="5" fill="#fafafa" stroke="#4b5563" stroke-width="2"/>
+                  <rect x="109" y="119" width="38" height="38" rx="5" fill="#fafafa" stroke="#4b5563" stroke-width="2"/>
+                  <rect x="49" y="239" width="38" height="38" rx="5" fill="#fafafa" stroke="#4b5563" stroke-width="2"/>
+                  <rect x="109" y="239" width="38" height="38" rx="5" fill="#fafafa" stroke="#4b5563" stroke-width="2"/>
+                  <rect x="38" y="158" width="120" height="80" rx="4" fill="#f5f5f3" stroke="#334155" stroke-width="2.6"/>
+                  <text x="98" y="203" text-anchor="middle" font-size="16" font-weight="700" fill="#1f242b">Tavolo</text>
+                  <!-- Divano 3 posti salvia contro parete ottanio (156, 333.5, 228, 95) -->
+                  <rect x="156" y="333.5" width="228" height="95" rx="8" fill="#7b8d84" stroke="#2c3a34" stroke-width="2.8"/>
+                  <rect x="156" y="405" width="228" height="23" rx="5" fill="#687a71" stroke="#2c3a34" stroke-width="2"/>
+                  <rect x="156" y="335" width="22" height="92" rx="5" fill="#687a71" stroke="#2c3a34" stroke-width="2"/>
+                  <rect x="362" y="335" width="22" height="92" rx="5" fill="#687a71" stroke="#2c3a34" stroke-width="2"/>
+                  <text x="270" y="378" text-anchor="middle" font-size="17" font-weight="800" fill="#ffffff">Divano</text>
+                  <!-- Scrivania esistente nera (800, 625, 150, 70) + sedia (875, 598) + laptop -->
+                  <circle cx="875" cy="598" r="21" fill="#1e2229" stroke="#0f172a" stroke-width="2.2"/>
+                  <rect x="800" y="625" width="150" height="70" rx="4" fill="#282a2f" stroke="#111827" stroke-width="2.6"/>
+                  <rect x="857" y="649" width="36" height="22" rx="3" fill="#334155" stroke="#94a3b8" stroke-width="1.5"/>
+                  <text x="875" y="644" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">Scrivania</text>
                 </g>
 
-                <!-- LAYER DINAMICO: PROPOSTA A -->
+                <!-- LAYER DINAMICO: PROPOSTA A (1:1 cm da presets.proposta_a) -->
                 <g id="svgLayerProposta" style="display:none;">
-                  <!-- Colonna dispensa + Pianta ingresso -->
-                  <rect x="199" y="27" width="30" height="22" rx="2" fill="#ffffff" stroke="#256f6c" stroke-width="1.4"/>
-                  <circle cx="251" cy="36" r="9.5" fill="#4e7a51" stroke="#2f5232" stroke-width="1.2"/>
-                  <circle cx="251" cy="36" r="4" fill="#77a67a"/>
-                  <!-- Tavolo ruotato + 4 sedie -->
-                  <rect x="31" y="106" width="8" height="16" rx="3" fill="#e2e8f0" stroke="#64748b" stroke-width="1"/>
-                  <rect x="31" y="132" width="8" height="16" rx="3" fill="#e2e8f0" stroke="#64748b" stroke-width="1"/>
-                  <rect x="75" y="106" width="8" height="16" rx="3" fill="#e2e8f0" stroke="#64748b" stroke-width="1"/>
-                  <rect x="75" y="132" width="8" height="16" rx="3" fill="#e2e8f0" stroke="#64748b" stroke-width="1"/>
-                  <rect x="39" y="96" width="36" height="60" rx="3" fill="#ffffff" stroke="#334155" stroke-width="1.4"/>
-                  <text x="57" y="129" text-anchor="middle" font-size="7.5" font-weight="700" fill="#334155">Tavolo</text>
-                  <!-- Tappeto caldo -->
-                  <rect x="150" y="84" width="76" height="106" rx="4" fill="#e5d9c6" stroke="#bfa684" stroke-width="1.2"/>
-                  <rect x="155" y="89" width="66" height="96" rx="2" fill="none" stroke="#c9b292" stroke-width="0.9" stroke-dasharray="3 2"/>
-                  <!-- Divano frontale a TV (schienale a Ovest, 2 cuscini a Est) -->
-                  <rect x="108" y="82" width="46" height="112" rx="6" fill="#7b8d84" stroke="#1f242b" stroke-width="1.6"/>
-                  <rect x="108" y="82" width="14" height="112" rx="4" fill="#687a71" stroke="#1f242b" stroke-width="1.1"/>
-                  <rect x="110" y="82" width="42" height="13" rx="4" fill="#687a71" stroke="#1f242b" stroke-width="1.1"/>
-                  <rect x="110" y="181" width="42" height="13" rx="4" fill="#687a71" stroke="#1f242b" stroke-width="1.1"/>
-                  <line x1="122" y1="138" x2="154" y2="138" stroke="#1f242b" stroke-width="1.1"/>
-                  <text x="137" y="141" text-anchor="middle" font-size="8" font-weight="800" fill="#ffffff" transform="rotate(-90 137 141)">Divano</text>
-                  <!-- Tavolino rovere -->
-                  <rect x="176" y="114" width="24" height="46" rx="3" fill="#c49b6c" stroke="#6f512e" stroke-width="1.3"/>
-                  <!-- Lampada da terra calda -->
-                  <circle cx="242" cy="222" r="10" fill="rgba(250, 204, 21, 0.35)"/>
-                  <circle cx="242" cy="222" r="5.5" fill="#eab308" stroke="#854d0e" stroke-width="1.2"/>
-                  <!-- Quota passaggio 76 cm -->
-                  <line x1="131" y1="196" x2="131" y2="236" stroke="#256f6c" stroke-width="1.8" stroke-dasharray="3 2"/>
-                  <rect x="96" y="208" width="70" height="17" rx="4" fill="#256f6c"/>
-                  <text x="131" y="219.5" text-anchor="middle" font-size="9" font-weight="800" fill="#ffffff">76 cm ok</text>
-                  <!-- Studio Pro: libreria nicchia + credenza + scrivania gaming doppio monitor + sedia -->
-                  <rect x="478" y="250" width="46" height="16" rx="2" fill="#ffffff" stroke="#256f6c" stroke-width="1.5"/>
-                  <line x1="493" y1="250" x2="493" y2="266" stroke="#94a3b8" stroke-width="0.9"/>
-                  <line x1="509" y1="250" x2="509" y2="266" stroke="#94a3b8" stroke-width="0.9"/>
-                  <text x="501" y="261" text-anchor="middle" font-size="6.8" font-weight="800" fill="#174c4a">Libreria</text>
-                  <rect x="404" y="250" width="60" height="15" rx="2" fill="#ffffff" stroke="#64748b" stroke-width="1.1"/>
-                  <!-- Sedia ergonomica -->
-                  <circle cx="468" cy="291" r="10.5" fill="#1f242b"/>
-                  <circle cx="468" cy="291" r="6" fill="#475569"/>
-                  <!-- Scrivania 160x75 con doppio monitor -->
-                  <rect x="424" y="303" width="84" height="38" rx="3" fill="#c49b6c" stroke="#4a351c" stroke-width="1.4"/>
-                  <rect x="435" y="328" width="28" height="5" rx="1" fill="#1f242b"/>
-                  <rect x="468" y="328" width="28" height="5" rx="1" fill="#1f242b"/>
-                  <rect x="454" y="317" width="22" height="6" rx="1.5" fill="#334155"/>
-                  <text x="466" y="312" text-anchor="middle" font-size="7.4" font-weight="800" fill="#3a2813">Scrivania</text>
+                  <!-- Colonna dispensa (354, 2, 68, 44) + Monstera ingresso (458, 24) -->
+                  <rect x="354" y="2" width="68" height="44" rx="3" fill="#f4f4f2" stroke="#256f6c" stroke-width="2.6"/>
+                  <circle cx="458" cy="24" r="18" fill="#3b6e44" stroke="#264b2d" stroke-width="2.2"/>
+                  <circle cx="458" cy="24" r="8" fill="#6ba068"/>
+                  <!-- Tavolo ruotato 90° (42, 145, 80, 120) + 4 sedie O/E -->
+                  <rect x="2" y="156" width="38" height="38" rx="5" fill="#fafafa" stroke="#4b5563" stroke-width="2"/>
+                  <rect x="2" y="216" width="38" height="38" rx="5" fill="#fafafa" stroke="#4b5563" stroke-width="2"/>
+                  <rect x="124" y="156" width="38" height="38" rx="5" fill="#fafafa" stroke="#4b5563" stroke-width="2"/>
+                  <rect x="124" y="216" width="38" height="38" rx="5" fill="#fafafa" stroke="#4b5563" stroke-width="2"/>
+                  <rect x="42" y="145" width="80" height="120" rx="4" fill="#f5f5f3" stroke="#334155" stroke-width="2.6"/>
+                  <text x="82" y="205" text-anchor="middle" font-size="16" font-weight="700" fill="#1f242b" transform="rotate(-90 82 205)">Tavolo</text>
+                  <!-- Tappeto caldo (285, 132, 150, 220) -->
+                  <rect x="285" y="132" width="150" height="220" rx="5" fill="#e5d9c6" stroke="#bfa684" stroke-width="2.2" stroke-dasharray="8 6"/>
+                  <!-- Divano frontale a TV (190.5, 128, 95, 228) -->
+                  <rect x="190.5" y="128" width="95" height="228" rx="8" fill="#7b8d84" stroke="#1f242b" stroke-width="2.8"/>
+                  <rect x="190.5" y="128" width="23" height="228" rx="5" fill="#687a71" stroke="#1f242b" stroke-width="2"/>
+                  <rect x="192" y="128" width="92" height="22" rx="5" fill="#687a71" stroke="#1f242b" stroke-width="2"/>
+                  <rect x="192" y="334" width="92" height="22" rx="5" fill="#687a71" stroke="#1f242b" stroke-width="2"/>
+                  <text x="247" y="242" text-anchor="middle" font-size="17" font-weight="800" fill="#ffffff" transform="rotate(-90 247 242)">Divano</text>
+                  <!-- Tavolino rovere (333, 199.5, 46, 85) -->
+                  <rect x="333" y="199.5" width="46" height="85" rx="5" fill="#c49b6c" stroke="#6f512e" stroke-width="2.4"/>
+                  <!-- Cactus mobile TV (473, 156) + Lampada da terra (432, 410) -->
+                  <circle cx="473" cy="156" r="8" fill="#4b7a4f" stroke="#2f5232" stroke-width="1.8"/>
+                  <circle cx="432" cy="410" r="19" fill="rgba(250, 204, 21, 0.36)"/>
+                  <circle cx="432" cy="410" r="12" fill="#d4a359" stroke="#854d0e" stroke-width="2.2"/>
+                  <!-- Quota passaggio 76 cm ok (tra z=356 e z=432) -->
+                  <line x1="238" y1="359" x2="238" y2="429" stroke="#256f6c" stroke-width="3" stroke-dasharray="7 5"/>
+                  <rect x="174" y="378" width="128" height="32" rx="8" fill="#256f6c"/>
+                  <text x="238" y="399" text-anchor="middle" font-size="16" font-weight="800" fill="#ffffff">76 cm ok</text>
+
+                  <!-- Tappeto Camera (711, 35, 240, 200) -->
+                  <rect x="711" y="35" width="240" height="200" rx="4" fill="rgba(223, 214, 199, 0.45)" stroke="#bfa684" stroke-width="1.8" stroke-dasharray="7 5"/>
+                  <!-- Scarpiera disimpegno (647, 408, 62, 22) -->
+                  <rect x="647" y="408" width="62" height="22" rx="3" fill="#f3f2ef" stroke="#4b5563" stroke-width="2"/>
+                  <!-- Studio Pro: Libreria nicchia (925, 447, 86, 32), Credenza (755, 482, 140, 32), Cactus (910, 496) -->
+                  <rect x="925" y="447" width="86" height="32" rx="3" fill="#f4f4f2" stroke="#256f6c" stroke-width="2.5"/>
+                  <text x="968" y="467" text-anchor="middle" font-size="12.5" font-weight="800" fill="#174c4a">Libreria</text>
+                  <rect x="755" y="482" width="140" height="32" rx="3" fill="#f4f4f2" stroke="#4b5563" stroke-width="2.2"/>
+                  <circle cx="910" cy="496" r="10" fill="#4b7a4f" stroke="#2f5232" stroke-width="1.8"/>
+                  <!-- Comodino ospiti (752, 651, 46, 44) -->
+                  <rect x="752" y="651" width="46" height="44" rx="3" fill="#f4f4f2" stroke="#4b5563" stroke-width="2.2"/>
+                  <!-- Sedia ufficio (932, 593) + Scrivania gaming (852, 620.5, 160, 75) + Monitor + PC + Lampada -->
+                  <circle cx="932" cy="593" r="22" fill="#1e2229" stroke="#0f172a" stroke-width="2.2"/>
+                  <rect x="852" y="620.5" width="160" height="75" rx="4" fill="#c49b6c" stroke="#4a351c" stroke-width="2.6"/>
+                  <rect x="900" y="666" width="66" height="10" rx="2" fill="#111827"/>
+                  <rect x="916" y="640" width="40" height="14" rx="2" fill="#334155"/>
+                  <rect x="985" y="641" width="22" height="42" rx="3" fill="#181b20"/>
+                  <circle cx="874" cy="668" r="8" fill="#f3f4f6" stroke="#64748b" stroke-width="1.8"/>
+                  <text x="932" y="635" text-anchor="middle" font-size="13" font-weight="800" fill="#3a2813">Scrivania</text>
                 </g>
 
-                <!-- ETICHETTE STANZE (posizionate fuori dagli arredi) -->
-                <text x="148" y="72" text-anchor="middle" font-size="10" font-weight="800" fill="#1f242b">Soggiorno · 21,4 mq</text>
-                <text x="416" y="152" text-anchor="middle" font-size="9.5" font-weight="800" fill="#1f242b">Camera · 14,0 mq</text>
-                <text x="430" y="188" text-anchor="middle" font-size="9" font-weight="800" fill="#1f242b">Bagno</text>
-                <text x="328" y="210" text-anchor="middle" font-size="8.5" font-weight="700" fill="#525a65">Dis.</text>
-                <text x="342" y="276" text-anchor="middle" font-size="9.5" font-weight="800" fill="#1f242b">Studio · 10,9 mq</text>
+                <!-- ETICHETTE STANZE PULITE (posizionate fuori dagli arredi in entrambi i layout) -->
+                <text x="248" y="96" text-anchor="middle" font-size="19" font-weight="800" fill="rgba(31,36,43,0.42)">Soggiorno · 21,4 mq</text>
+                <text x="795" y="255" text-anchor="middle" font-size="18" font-weight="800" fill="rgba(31,36,43,0.42)">Camera · 14,0 mq</text>
+                <text x="835" y="325" text-anchor="middle" font-size="17" font-weight="800" fill="rgba(31,36,43,0.42)">Bagno</text>
+                <text x="596" y="366" text-anchor="middle" font-size="16" font-weight="700" fill="rgba(31,36,43,0.42)">Dis.</text>
+                <text x="645" y="558" text-anchor="middle" font-size="18" font-weight="800" fill="rgba(31,36,43,0.42)">Studio · 10,9 mq</text>
               </svg>
             </div>
           </div>

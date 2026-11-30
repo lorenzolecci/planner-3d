@@ -643,17 +643,51 @@
 
     for (const d of DOORS) {
       if (d.type === 'swing') {
+        const isEntry = !!(d.isEntry || d.id === 'door_entry');
         ctx2d.save();
-        ctx2d.fillStyle = 'rgba(37, 111, 108, 0.05)';
-        ctx2d.strokeStyle = '#7e8894'; ctx2d.lineWidth = 1.5; ctx2d.setLineDash([5, 4]);
+        if (isEntry) {
+          ctx2d.fillStyle = '#e7e2d8';
+          ctx2d.fillRect(d.x, d.z, d.w, d.d);
+        }
+        ctx2d.fillStyle = isEntry ? 'rgba(37, 111, 108, 0.11)' : 'rgba(37, 111, 108, 0.05)';
+        ctx2d.strokeStyle = isEntry ? '#256f6c' : '#7e8894';
+        ctx2d.lineWidth = isEntry ? 2 : 1.5;
+        ctx2d.setLineDash([5, 4]);
         ctx2d.beginPath(); ctx2d.moveTo(d.hingeX, d.hingeZ);
         ctx2d.arc(d.hingeX, d.hingeZ, d.radius, d.startAng, d.endAng, false);
         ctx2d.closePath(); ctx2d.fill(); ctx2d.stroke();
-        ctx2d.setLineDash([]); ctx2d.strokeStyle = '#475569'; ctx2d.lineWidth = 3;
-        const leafAng = d.startAng;
+        ctx2d.setLineDash([]);
+        ctx2d.strokeStyle = isEntry ? '#3b2e26' : '#475569';
+        ctx2d.lineWidth = isEntry ? 6 : 3;
+        ctx2d.lineCap = 'round';
+        const leafAng = isEntry ? (d.startAng + (d.endAng - d.startAng) * 0.55) : d.startAng;
         ctx2d.beginPath(); ctx2d.moveTo(d.hingeX, d.hingeZ);
         ctx2d.lineTo(d.hingeX + Math.cos(leafAng) * d.radius, d.hingeZ + Math.sin(leafAng) * d.radius);
-        ctx2d.stroke(); ctx2d.restore();
+        ctx2d.stroke();
+        if (isEntry) {
+          const ax = d.x + d.w / 2;
+          const az = d.z + d.d / 2;
+          ctx2d.strokeStyle = '#256f6c';
+          ctx2d.fillStyle = '#256f6c';
+          ctx2d.lineWidth = 3;
+          ctx2d.beginPath();
+          ctx2d.moveTo(ax - 12, az);
+          ctx2d.lineTo(ax + 10, az);
+          ctx2d.moveTo(ax + 3, az - 7);
+          ctx2d.lineTo(ax + 11, az);
+          ctx2d.lineTo(ax + 3, az + 7);
+          ctx2d.stroke();
+          ctx2d.font = '800 10px Montserrat, sans-serif';
+          ctx2d.textAlign = 'center';
+          ctx2d.textBaseline = 'middle';
+          ctx2d.save();
+          ctx2d.translate(d.x - 14, az);
+          ctx2d.rotate(-Math.PI / 2);
+          ctx2d.fillStyle = '#256f6c';
+          ctx2d.fillText('INGRESSO', 0, 0);
+          ctx2d.restore();
+        }
+        ctx2d.restore();
       } else if (d.type === 'sliding' && d.slideRail) {
         ctx2d.save();
         if (d.clearRect) {
